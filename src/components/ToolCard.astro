@@ -1,0 +1,41 @@
+---
+interface Props {
+    title: string;
+    description: string;
+    href?: string;
+    isActive?: boolean;
+    isPopular?: boolean;
+    comingSoon?: boolean;
+}
+
+const { title, description, href = "#", isActive = false, isPopular = false, comingSoon = false } = Astro.props;
+
+const cardClasses = [
+    "tool-card",
+    isActive ? "active" : "",
+    comingSoon ? "coming-soon" : ""
+].filter(Boolean).join(" ");
+
+const Tag = comingSoon ? "div" : "a";
+---
+
+{comingSoon ? (
+    <div class={cardClasses}>
+        <div class="tool-card-icon">
+            <slot name="icon" />
+        </div>
+        <h3>{title}</h3>
+        <p>{description}</p>
+        <span class="label-soon">Segera Hadir</span>
+    </div>
+) : (
+    <a href={href} class={cardClasses}>
+        {isPopular && <div class="badge-popular">Populer</div>}
+        <div class="tool-card-icon">
+            <slot name="icon" />
+        </div>
+        <h3>{title}</h3>
+        <p>{description}</p>
+        <span class="btn btn-primary" style="width: 100%; margin-top: auto;">Gunakan Alat Ini</span>
+    </a>
+)}
