@@ -17,14 +17,24 @@ const planned = [
 >
   <section class="block">
     <h2>Tersedia sekarang</h2>
-    <a class="guide" href="/regresi-linear#faq">
-      <h3>Regresi Linear Sederhana</h3>
-      <p>
-        Penjelasan metode, rumus, cara membaca hasil, asumsi, dan pertanyaan yang sering diajukan
-        ada di bawah kalkulatornya.
-      </p>
-      <span class="more">Buka kalkulator dan panduan →</span>
-    </a>
+    <div class="guides-grid">
+      <a class="guide" href="/regresi-linear#faq">
+        <h3>Regresi Linear Sederhana</h3>
+        <p>
+          Penjelasan metode, rumus, cara membaca hasil, asumsi, dan pertanyaan yang sering diajukan
+          ada di bawah kalkulatornya.
+        </p>
+        <span class="more">Buka kalkulator dan panduan →</span>
+      </a>
+      <a class="guide" href="/z-score#faq">
+        <h3>Skor Baku (Z-Score) & Distribusi Normal</h3>
+        <p>
+          Konsep skor standar, membaca persentil, aturan empiris 68-95-99,7, dan visualisasi area
+          kurva lonceng Gauss.
+        </p>
+        <span class="more">Buka kalkulator dan panduan →</span>
+      </a>
+    </div>
   </section>
 
   <section class="block">
@@ -46,6 +56,11 @@ const planned = [
 <style>
   .block + .block {
     margin-top: 48px;
+  }
+  .guides-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
   }
   h2 {
     font-size: 1.4rem;

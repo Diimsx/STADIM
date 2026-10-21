@@ -4,6 +4,7 @@
  */
 
 const SQRT_2 = 1.414213562373095048801688724209;
+const SQRT_2PI = 2.506628274631000502415765284811;
 
 // Lanczos approximation (g=7, n=9)
 const LANCZOS_COEFFS = [
@@ -67,6 +68,11 @@ export function erfc(x: number): number {
   return x >= 0 ? ans : 2 - ans;
 }
 
+/** Standard Normal Probability Density Function (PDF) */
+export function normalPdf(x: number): number {
+  return Math.exp(-0.5 * x * x) / SQRT_2PI;
+}
+
 /** Normal Cumulative Distribution Function (CDF) */
 export function normalCdf(x: number): number {
   return 0.5 * erfc(-x / SQRT_2);
@@ -97,22 +103,31 @@ export function normalPpf(p: number): number {
   ];
   const d = [7.784695709041462e-3, 3.224671290700398e-1, 2.445134137142996, 3.754408661907416];
 
-  const q = p - 0.5;
-  let r: number;
+  const pLow = 0.02425;
+  const pHigh = 1 - pLow;
 
-  if (Math.abs(q) <= 0.42) {
-    r = q * q;
+  if (p < pLow) {
+    const r = Math.sqrt(-2 * Math.log(p));
+    return (
+      (((((c[0] * r + c[1]) * r + c[2]) * r + c[3]) * r + c[4]) * r + c[5]) /
+      ((((d[0] * r + d[1]) * r + d[2]) * r + d[3]) * r + 1.0)
+    );
+  }
+
+  if (p <= pHigh) {
+    const q = p - 0.5;
+    const r = q * q;
     return (
       (q * (((((a[0] * r + a[1]) * r + a[2]) * r + a[3]) * r + a[4]) * r + a[5])) /
       (((((b[0] * r + b[1]) * r + b[2]) * r + b[3]) * r + b[4]) * r + 1.0)
     );
   }
 
-  r = p < 0.5 ? p : 1 - p;
-  r = Math.log(-Math.log(r));
-  let x = ((((c[0] * r + c[1]) * r + c[2]) * r + c[3]) * r + c[4]) * r + c[5];
-  x /= (((d[0] * r + d[1]) * r + d[2]) * r + d[3]) * r + 1.0;
-  return p < 0.5 ? -x : x;
+  const r = Math.sqrt(-2 * Math.log(1 - p));
+  return (
+    -(((((c[0] * r + c[1]) * r + c[2]) * r + c[3]) * r + c[4]) * r + c[5]) /
+    ((((d[0] * r + d[1]) * r + d[2]) * r + d[3]) * r + 1.0)
+  );
 }
 
 /**
