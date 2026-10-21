@@ -34,16 +34,16 @@ flowchart TD
     style Fase1 fill:#D1FAE5,stroke:#065F46,stroke-width:2px;
     style Fase2 fill:#D1FAE5,stroke:#065F46,stroke-width:2px;
     style Fase3 fill:#D1FAE5,stroke:#065F46,stroke-width:2px;
-    style Fase4 fill:#DBEAFE,stroke:#2563EB,stroke-width:2px;
-    style Fase5 fill:#F1F5F9,stroke:#64748B,stroke-width:1px;
+    style Fase4 fill:#D1FAE5,stroke:#065F46,stroke-width:2px;
+    style Fase5 fill:#DBEAFE,stroke:#2563EB,stroke-width:2px;
 ```
 
 - [x] **Fase 0: Fondasi & Setup Proyek** _(Selesai)_
 - [x] **Fase 1: Inti Statistik & Regresi Linear Sederhana (MVP)** _(Selesai)_
 - [x] **Fase 2: Kalkulator Z-Score & Distribusi Normal** _(Selesai)_
 - [x] **Fase 3: Kalkulator Uji T Independen (Student & Welch)** _(Selesai)_
-- [ ] **Fase 4: Sistem Konten Edukasi & Render Formula Matematis** _(Prioritas Selanjutnya 🚀)_
-- [ ] **Fase 5: Optimasi SEO, Aksesibilitas, dan Rilis Produksi v1.0**
+- [x] **Fase 4: Sistem Konten Edukasi & Render Formula Matematis** _(Selesai)_
+- [ ] **Fase 5: Optimasi SEO, Aksesibilitas, dan Rilis Produksi v1.0** _(Prioritas Selanjutnya 🚀)_
 
 ---
 
@@ -158,23 +158,24 @@ Tujuan: Menguji signifikansi perbedaan rata-rata antara dua kelompok data indepe
 
 ---
 
-### Fase 4 — Konten Edukasi & Formula Matematis (Prioritas Selanjutnya 🚀)
+### Fase 4 — Konten Edukasi & Formula Matematis (Selesai ✅)
 
 Tujuan: Membangun basis pengetahuan konsep statistika yang mudah dipahami mahasiswa.
 
-- [ ] Setup Astro Content Collections di `src/content/edukasi/`.
-- [ ] Integrasi KaTeX atau MathJax waktu build (static build-time rendering tanpa membebani runtime client).
-- [ ] Penulisan artikel panduan konsep dasar:
+- [x] Setup Astro Content Collections di `src/content.config.ts` dan direktori `src/content/edukasi/`.
+- [x] Integrasi KaTeX via `remark-math` dan `rehype-katex` waktu build (static build-time rendering tanpa membebani runtime client).
+- [x] Penulisan artikel panduan konsep dasar lengkap dengan formula matematika KaTeX:
   1. _Panduan Nilai-p (p-value): Cara Membaca, Arti Signifikansi, dan Kesalahan Tafsir yang Sering Terjadi._
   2. _Korelasi Pearson vs Regresi Linear: Perbedaan Makna dan Kapan Menggunakannya._
   3. _Uji T Student vs Uji T Welch: Mengapa Anda Sebaiknya Hampir Selalu Menggunakan Welch._
   4. _Memeriksa Asumsi Klasik Regresi: Deteksi Pencilan dan Heteroskedastisitas._
   5. _Pengenalan Skor Baku (Z-Score) dan Distribusi Normal Standar._
-- [ ] Halaman dinamis artikel `src/pages/edukasi/[slug].astro`.
+- [x] Halaman dinamis artikel `src/pages/edukasi/[slug].astro` lengkap dengan metadata, badge tags, navigasi, dan callout alat terkait.
+- [x] Pembaruan portal indeks edukasi `src/pages/edukasi/index.astro` dengan integrasi `getCollection('edukasi')`.
 
 ---
 
-### Fase 5 — Optimasi SEO, Aksesibilitas, dan Rilis v1.0
+### Fase 5 — Optimasi SEO, Aksesibilitas, dan Rilis v1.0 (Prioritas Selanjutnya 🚀)
 
 Tujuan: Menjamin performa sempurna, kemudahan penemuan di mesin pencari, dan stabilitas produksi.
 
@@ -198,3 +199,4 @@ Tujuan: Menjamin performa sempurna, kemudahan penemuan di mesin pencari, dan sta
 | **21 Okt 2026** | 1.0   | Sinkronisasi repositori: perapihan kode, verifikasi 175 unit test hijau, build statis terverifikasi, dan pembaharuan dokumen `PRD.md`, `CLAUDE.md`, `design.md`, serta `plan.md`.  |
 | **21 Okt 2026** | 1.1   | Penyelesaian Fase 2: Kalkulator Z-Score, generator grafik Bell Curve SVG, modul interpretasi, halaman `/z-score`, dan 206 unit test hijau.                                         |
 | **21 Okt 2026** | 1.2   | Penyelesaian Fase 3: Kalkulator Uji T Independen (Student & Welch), visualisasi Group Comparison SVG, Cohen's d & Hedges' g, halaman `/uji-t-independen`, dan 229 unit test hijau. |
+| **22 Okt 2026** | 1.3   | Penyelesaian Fase 4: Sistem Konten Edukasi (Astro Content Layer), integrasi static KaTeX, 5 artikel panduan konsep, rute dinamis `/edukasi/[slug]`, dan build 11 halaman statis.   |

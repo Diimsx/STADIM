@@ -1,53 +1,117 @@
 ---
 import ContentPageLayout from '../../layouts/ContentPageLayout.astro';
+import { getCollection } from 'astro:content';
+
+const articles = (await getCollection('edukasi')).sort((a, b) => a.data.order - b.data.order);
 
 const planned = [
-  'Cara membaca nilai-p dan taraf signifikansi',
-  'Koefisien korelasi (r) dan koefisien determinasi (R²)',
-  'Uji Normalitas data (Shapiro-Wilk dan Kolmogorov-Smirnov)',
-  'Analisis Varians Satu Arah (One-Way ANOVA)',
+  'Uji Normalitas Data: Shapiro-Wilk vs Kolmogorov-Smirnov',
+  'Analisis Varians Satu Arah (One-Way ANOVA) & Uji Lanjut Post-Hoc',
+  'Statistika Non-Parametrik: Kapan Menggunakan Mann-Whitney & Wilcoxon',
+  'Menentukan Ukuran Sampel Minimum dengan Analisis Daya (G*Power)',
 ];
 ---
 
 <ContentPageLayout
-  title="Edukasi Statistika | Stadim"
-  heading="Edukasi"
+  title="Edukasi Statistika | Panduan Konsep & Metodologi STADIM"
+  heading="Edukasi Statistika"
   crumb="Edukasi"
-  description="Panduan konsep statistika dalam bahasa Indonesia untuk membantu Anda memahami arti angka, bukan hanya menghitungnya."
+  description="Kumpulan panduan konsep statistika dalam bahasa Indonesia yang ringkas, tepat, dan mudah dipahami untuk membantu mahasiswa dan peneliti memahami arti angka."
 >
+  <!-- Bagian 1: Artikel Konsep Mendalam (Content Collections) -->
   <section class="block">
-    <h2>Tersedia sekarang</h2>
-    <div class="guides-grid">
-      <a class="guide" href="/regresi-linear#faq">
-        <h3>Regresi Linear Sederhana</h3>
-        <p>
-          Penjelasan metode, rumus, cara membaca hasil, asumsi, dan pertanyaan yang sering diajukan
-          ada di bawah kalkulatornya.
-        </p>
-        <span class="more">Buka kalkulator dan panduan →</span>
+    <div class="section-intro">
+      <h2>Artikel & Panduan Konsep</h2>
+      <p class="muted">
+        Ditulis khusus untuk membantu Anda memahami teori, menafsirkan angka, dan menghindari
+        kesalahan metodologi yang umum.
+      </p>
+    </div>
+
+    <div class="articles-grid">
+      {
+        articles.map((art) => {
+          const slug = art.id.replace(/\.md$/, '');
+          return (
+            <article class="article-card">
+              <div class="card-top">
+                <div class="card-tags">
+                  {art.data.tags.slice(0, 2).map((tag: string) => (
+                    <span class="tag-pill">{tag}</span>
+                  ))}
+                </div>
+                <h3>
+                  <a href={`/edukasi/${slug}`}>{art.data.title}</a>
+                </h3>
+                <p class="card-desc">{art.data.description}</p>
+              </div>
+
+              <div class="card-footer">
+                <a href={`/edukasi/${slug}`} class="read-link">
+                  Baca artikel lengkap →
+                </a>
+              </div>
+            </article>
+          );
+        })
+      }
+    </div>
+  </section>
+
+  <!-- Bagian 2: Panduan Cepat Terintegrasi pada Kalkulator -->
+  <section class="block">
+    <div class="section-intro">
+      <h2>Panduan Cepat di Setiap Kalkulator</h2>
+      <p class="muted">
+        Setiap kalkulator di Stadim dilengkapi dengan rumus teknis, asumsi, dan tanya-jawab (FAQ)
+        langsung di bawah halaman analisis.
+      </p>
+    </div>
+
+    <div class="tools-guide-grid">
+      <a class="tool-guide-card" href="/regresi-linear#faq">
+        <div class="tool-icon">📈</div>
+        <div>
+          <h3>Regresi Linear Sederhana</h3>
+          <p>
+            Penjelasan OLS, estimasi intersep dan kemiringan, $R^2$, residual, serta tabel ANOVA.
+          </p>
+          <span class="link-label">Buka kalkulator & panduan →</span>
+        </div>
       </a>
-      <a class="guide" href="/z-score#faq">
-        <h3>Skor Baku (Z-Score) & Distribusi Normal</h3>
-        <p>
-          Konsep skor standar, membaca persentil, aturan empiris 68-95-99,7, dan visualisasi area
-          kurva lonceng Gauss.
-        </p>
-        <span class="more">Buka kalkulator dan panduan →</span>
+
+      <a class="tool-guide-card" href="/z-score#faq">
+        <div class="tool-icon">🔔</div>
+        <div>
+          <h3>Skor Baku (Z-Score) & Distribusi Normal</h3>
+          <p>
+            Konsep persentil, aturan empiris 68-95-99,7, kurva lonceng Gauss, dan deteksi pencilan.
+          </p>
+          <span class="link-label">Buka kalkulator & panduan →</span>
+        </div>
       </a>
-      <a class="guide" href="/uji-t-independen#faq">
-        <h3>Uji T Independen (Two-Sample T-Test)</h3>
-        <p>
-          Perbandingan rata-rata dua kelompok, Student vs Welch, interpretasi nilai-p, ukuran efek
-          Cohen's d, dan asumsi.
-        </p>
-        <span class="more">Buka kalkulator dan panduan →</span>
+
+      <a class="tool-guide-card" href="/uji-t-independen#faq">
+        <div class="tool-icon">⚖️</div>
+        <div>
+          <h3>Uji T Dua Sampel Independen</h3>
+          <p>
+            Perbandingan rata-rata dua kelompok, Student vs Welch, nilai-p, dan ukuran efek Cohen's
+            d.
+          </p>
+          <span class="link-label">Buka kalkulator & panduan →</span>
+        </div>
       </a>
     </div>
   </section>
 
+  <!-- Bagian 3: Topik yang Sedang Direncanakan -->
   <section class="block">
-    <h2>Akan datang</h2>
-    <p class="muted">Artikel berikut sedang direncanakan dan belum tersedia.</p>
+    <div class="section-intro">
+      <h2>Topik Mendatang</h2>
+      <p class="muted">Artikel dan panduan berikut sedang disiapkan untuk rilis berikutnya.</p>
+    </div>
+
     <ul class="planned">
       {
         planned.map((t) => (
@@ -63,72 +127,163 @@ const planned = [
 
 <style>
   .block + .block {
-    margin-top: 48px;
+    margin-top: 52px;
   }
-  .guides-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 20px;
+  .section-intro {
+    margin-bottom: 20px;
   }
   h2 {
     font-size: 1.4rem;
-    margin-bottom: 16px;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: 6px;
   }
   .muted {
     color: var(--text-grey);
-    margin-bottom: 12px;
+    font-size: 0.95rem;
+    line-height: 1.5;
   }
-  .guide {
-    display: block;
-    padding: 24px;
+  .articles-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 20px;
+  }
+  .article-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
     background: var(--bg-white);
     border: 1px solid var(--border-color);
     border-radius: var(--border-radius-lg);
+    padding: 24px;
     box-shadow: var(--shadow-sm);
     transition:
-      border-color 0.2s ease,
-      box-shadow 0.2s ease;
+      transform 0.15s ease,
+      border-color 0.15s ease,
+      box-shadow 0.15s ease;
   }
-  .guide:hover {
+  .article-card:hover {
+    transform: translateY(-2px);
     border-color: var(--primary-blue);
     box-shadow: var(--shadow-md);
   }
-  .guide h3 {
-    font-size: 1.2rem;
-    margin-bottom: 8px;
-  }
-  .guide p {
-    color: var(--text-grey);
+  .card-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
     margin-bottom: 12px;
   }
-  .more {
-    color: var(--primary-blue);
+  .tag-pill {
+    font-size: 0.75rem;
     font-weight: 600;
+    color: var(--primary-dark);
+    background: var(--primary-50);
+    padding: 2px 8px;
+    border-radius: 999px;
+  }
+  .article-card h3 {
+    font-size: 1.15rem;
+    font-weight: 700;
+    line-height: 1.4;
+    margin-bottom: 10px;
+  }
+  .article-card h3 a {
+    color: var(--text-dark);
+    text-decoration: none;
+  }
+  .article-card h3 a:hover {
+    color: var(--primary-blue);
+  }
+  .card-desc {
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: var(--text-grey);
+    margin-bottom: 16px;
+  }
+  .card-footer {
+    padding-top: 14px;
+    border-top: 1px dashed var(--border-color);
+  }
+  .read-link {
+    color: var(--primary-blue);
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .read-link:hover {
+    text-decoration: underline;
+  }
+  .tools-guide-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 16px;
+  }
+  .tool-guide-card {
+    display: flex;
+    gap: 16px;
+    background: #f8fafc;
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-md);
+    padding: 18px;
+    text-decoration: none;
+    color: inherit;
+    transition:
+      border-color 0.15s ease,
+      background 0.15s ease;
+  }
+  .tool-guide-card:hover {
+    border-color: var(--primary-blue);
+    background: #ffffff;
+  }
+  .tool-icon {
+    font-size: 1.8rem;
+    line-height: 1;
+    flex-shrink: 0;
+  }
+  .tool-guide-card h3 {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text-dark);
+    margin-bottom: 4px;
+  }
+  .tool-guide-card p {
+    font-size: 0.85rem;
+    color: var(--text-grey);
+    line-height: 1.5;
+    margin-bottom: 8px;
+  }
+  .link-label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--primary-blue);
   }
   .planned {
     list-style: none;
-    border: 1px dashed var(--border-strong);
-    border-radius: var(--border-radius-lg);
-    background: var(--bg-off-white);
+    padding: 0;
+    margin: 0;
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-md);
+    background: var(--bg-white);
+    overflow: hidden;
   }
   .planned li {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 12px;
     padding: 14px 18px;
-    color: var(--text-medium);
+    border-bottom: 1px solid var(--border-color);
+    font-size: 0.95rem;
+    color: var(--text-dark);
   }
-  .planned li + li {
-    border-top: 1px solid var(--border-color);
+  .planned li:last-child {
+    border-bottom: none;
   }
   .soon {
-    flex-shrink: 0;
     font-size: 0.75rem;
-    font-weight: 700;
-    font-family: var(--font-heading);
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
     color: var(--text-grey);
+    background: var(--bg-light);
+    padding: 3px 8px;
+    border-radius: var(--border-radius-sm);
+    font-weight: 600;
   }
 </style>

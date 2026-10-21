@@ -8,12 +8,12 @@ STADIM ("Statistika Di Mana Saja") adalah website kalkulator statistika berbahas
 
 ## Status saat ini
 
-- Landing page, kalkulator **Regresi Linear Sederhana** (`/regresi-linear`), kalkulator **Z-Score** (`/z-score`), dan kalkulator **Uji T Independen** (`/uji-t-independen`) selesai dan berfungsi.
-- Halaman `/tentang` dan `/edukasi` (indeks) selesai.
+- Landing page dan 3 kalkulator utama selesai dan berfungsi: **Regresi Linear Sederhana** (`/regresi-linear`), **Z-Score** (`/z-score`), dan **Uji T Independen** (`/uji-t-independen`).
+- Halaman `/tentang`, portal `/edukasi`, dan 5 rute dinamis artikel konsep (`/edukasi/[slug]`) dengan render formula KaTeX statis selesai.
 - Pustaka logika (`src/lib/`) mencakup modul stats, parse, format, tools, interpret, chart, dan export dengan 229 test hijau.
 - Komponen Svelte (DataInput, ResultTable, ScatterChart, ExportMenu, RegressionTool, ZScoreTool, TTestTool) berjalan sebagai island.
 - Menu mobile dengan hamburger berfungsi (dengan dan tanpa JS).
-- Tiga kalkulator utama aktif dan dapat diakses dari beranda.
+- Total 11 halaman statis di-generate secara cepat dan tanpa backend.
 
 ## Stack
 

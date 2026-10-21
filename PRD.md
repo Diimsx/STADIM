@@ -61,12 +61,17 @@
   - Narasi interpretasi otomatis bahasa Indonesia dan rekomendasi metode
   - Tabel hasil lengkap (Deskriptif, Student vs Welch, Kesamaan Varians & Efek)
   - Menu ekspor lengkap (PNG, SVG, CSV, salin tabel TSV, salin narasi)
+- [x] **Sistem Konten Edukasi & Formula KaTeX** (`/edukasi` & `/edukasi/[slug]`)
+  - Astro Content Layer API (`src/content.config.ts`) dengan loader `glob`
+  - Static build-time KaTeX rendering via `remark-math` dan `rehype-katex`
+  - 5 artikel panduan konsep mendalam (Nilai-p, Korelasi vs Regresi, Student vs Welch, Asumsi Klasik, Z-Score)
+  - Halaman dinamis artikel responsif dengan badge topik dan callout kalkulator terkait
 
 ### 4.2. Direncanakan (belum diimplementasikan)
 
-- [ ] **Konten edukasi** — artikel individual per topik statistika
-- [ ] **Render rumus dengan KaTeX** — saat build, tanpa JS di klien
 - [ ] **Gambar OG default** (`og-default.png`) untuk berbagi sosial media
+- [ ] **Sitemap XML otomatis** (`@astrojs/sitemap`)
+- [ ] **Penyimpanan riwayat analisis lokal** (`localStorage`)
 
 ## 5. Keputusan teknis
 
