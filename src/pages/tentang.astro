@@ -1,0 +1,109 @@
+---
+import ContentPageLayout from '../layouts/ContentPageLayout.astro';
+import { SITE } from '../config/site';
+---
+
+<ContentPageLayout
+  title="Tentang Stadim | Kalkulator Statistika untuk Mahasiswa dan Peneliti"
+  heading="Tentang Stadim"
+  crumb="Tentang"
+  description="Stadim (Statistika Di Mana Saja) adalah kalkulator statistika berbasis web untuk mahasiswa dan peneliti: cepat, tanpa instalasi, dan data tidak meninggalkan peramban Anda."
+>
+  <article class="prose">
+    <h2>Apa itu Stadim?</h2>
+    <p>
+      Stadim membantu menghitung dan memahami hasil analisis statistik langsung di peramban. Anda
+      memasukkan data, memilih metode, lalu mendapat angka, grafik, dan penjelasan dalam bahasa
+      Indonesia tanpa memasang aplikasi atau membeli lisensi. Stadim dibuat terutama untuk mahasiswa
+      dan peneliti pemula yang mengerjakan tugas, skripsi, atau memeriksa hitungan manual.
+    </p>
+
+    <h2>Apa yang tersedia sekarang</h2>
+    <ul>
+      <li>
+        <a href="/regresi-linear">Regresi Linear Sederhana</a>: persamaan, korelasi, R², uji
+        signifikansi, tabel ANOVA, interval kepercayaan, grafik, dan interpretasi.
+      </li>
+      <li>Kalkulator Z-Score dan Uji T Independen sedang dikembangkan.</li>
+    </ul>
+
+    <h2>Privasi data</h2>
+    <p>
+      Seluruh perhitungan berjalan di peramban Anda. Data yang Anda tempel, ketik, atau unggah tidak
+      dikirim ke server Stadim maupun pihak lain, dan Stadim tidak memerlukan akun. Saat ini Stadim
+      tidak memasang pelacak atau analitik.
+    </p>
+    <p>
+      Satu-satunya permintaan ke pihak ketiga saat ini adalah memuat huruf (font) dari Google Fonts.
+      Permintaan itu tidak membawa data analisis Anda, tetapi penyedia font dapat melihat alamat IP
+      peramban Anda seperti pada situs web pada umumnya.
+    </p>
+
+    <h2>Bagaimana akurasi dijaga</h2>
+    <ul>
+      <li>
+        Fungsi perhitungan (regresi, distribusi normal, t, dan F) diuji otomatis terhadap nilai
+        referensi dari SciPy, termasuk kasus ekstrem seperti data berskala sangat besar dan nilai-p
+        yang sangat kecil.
+      </li>
+      <li>Rumus yang dipakai menggunakan langkah-langkah yang stabil secara numerik.</li>
+      <li>Data yang tidak valid menghasilkan pesan yang jelas, bukan angka yang menyesatkan.</li>
+    </ul>
+
+    <h2>Batasan yang perlu Anda ketahui</h2>
+    <ul>
+      <li>Pembandingan dengan R belum dilakukan; saat ini rujukan pengujian adalah SciPy.</li>
+      <li>
+        Stadim belum menguji asumsi (normalitas residual, homoskedastisitas, dan lainnya) secara
+        otomatis.
+      </li>
+      <li>
+        Interpretasi otomatis hanyalah pedoman. Penilaian akhir tetap bergantung pada konteks
+        penelitian Anda.
+      </li>
+      <li>Hasil regresi menunjukkan keterkaitan statistik, bukan bukti sebab-akibat.</li>
+    </ul>
+
+    <h2>Menemukan hasil yang tidak cocok?</h2>
+    {
+      SITE.reportUrl ? (
+        <p>
+          Jika hasil Stadim berbeda dengan software lain (SPSS, R, Excel, dan sebagainya), kami
+          ingin tahu.
+          <a href={SITE.reportUrl}>Laporkan di sini</a> dengan menyertakan data, hasil Stadim, dan
+          hasil pembanding.
+        </p>
+      ) : (
+        <p>Kanal pelaporan belum tersedia. Kami akan mengumumkannya di halaman ini.</p>
+      )
+    }
+  </article>
+</ContentPageLayout>
+
+<style>
+  .prose h2 {
+    font-size: 1.4rem;
+    margin: 36px 0 12px;
+  }
+  .prose h2:first-child {
+    margin-top: 0;
+  }
+  .prose p,
+  .prose li {
+    color: var(--text-medium);
+  }
+  .prose p {
+    margin-bottom: 12px;
+  }
+  .prose ul {
+    margin: 0 0 12px 22px;
+  }
+  .prose li {
+    margin-bottom: 6px;
+  }
+  .prose a {
+    color: var(--primary-blue);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+</style>

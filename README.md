@@ -1,43 +1,54 @@
-# Astro Starter Kit: Minimal
+# STADIM — Statistika Di Mana Saja
+
+Kalkulator statistika berbasis web untuk mahasiswa dan peneliti di Indonesia. Semua perhitungan berjalan di peramban (client-side); data pengguna aman dan tidak dikirim ke server.
+
+## Fitur
+
+- **Kalkulator Regresi Linear Sederhana**: Model prediksi $ŷ = b_0 + b_1 x$, tabel ANOVA, koefisien determinasi ($R^2$), interval kepercayaan, interpretasi otomatis dalam bahasa Indonesia, dan visualisasi scatter plot interaktif.
+- **Halaman Edukasi & Panduan**: Materi dan konsep dasar statistika untuk mahasiswa dan peneliti.
+- **Ekspor Data**: Mendukung ekspor hasil analisis ke format CSV dan tabel.
+
+## Stack
+
+- [Astro](https://astro.build) 5 (output statis) + TypeScript strict
+- [Svelte](https://svelte.dev) 5 untuk komponen interaktif (island)
+- [Vitest](https://vitest.dev) untuk unit test numerik dan verifikasi SciPy
+- [Prettier](https://prettier.io) untuk formatting kode
+
+## Memulai
+
+Kebutuhan minimum: Node.js ≥ 20.3 (versi yang disarankan tercantum di `.nvmrc`).
 
 ```sh
-npm create astro@latest -- --template minimal
+npm install
+npm run dev        # Akses via http://localhost:4321
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## Perintah Tersedia
 
-## 🚀 Project Structure
+| Perintah               | Fungsi                                    |
+| :--------------------- | :---------------------------------------- |
+| `npm run dev`          | Dev server di `localhost:4321`            |
+| `npm run build`        | Build produksi ke `./dist/`               |
+| `npm run preview`      | Pratinjau hasil build                     |
+| `npm run check`        | Cek tipe Astro/TypeScript (`astro check`) |
+| `npm test`             | Jalankan test suite (`vitest run`)        |
+| `npm run test:watch`   | Test mode watch                           |
+| `npm run format`       | Format seluruh proyek dengan Prettier     |
+| `npm run format:check` | Cek format tanpa mengubah file            |
 
-Inside of your Astro project, you'll see the following folders and files:
+CI GitHub Actions (`.github/workflows/ci.yml`) secara otomatis menjalankan `check`, `test`, dan `build` pada setiap push dan pull request.
+
+## Struktur Direktori
 
 ```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
+src/
+├── components/   Komponen UI Astro dan Svelte (kalkulator interaktif)
+├── config/       Konfigurasi situs
+├── layouts/      Layout halaman (BaseLayout, ToolPageLayout, ContentPageLayout)
+├── lib/          Logika perhitungan (stats, chart, export, interpret, parse)
+├── pages/        Rute halaman Astro (beranda, regresi-linear, edukasi, tentang)
+└── styles/       Token desain dan stylesheet global
+public/           Aset statis (logo, favicon, robots.txt)
+tests/            Unit test dan fixture referensi SciPy/NumPy
 ```
-
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
-
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
-
-Any static assets, like images, can be placed in the `public/` directory.
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).

@@ -1,20 +1,51 @@
 ---
+const path = Astro.url.pathname;
+const current = (prefix: string) => path === prefix || path.startsWith(prefix + '/');
 ---
-<header class="navbar">
-    <div class="container navbar-container">
-        <a href="/" class="logo">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M3 3v18h18v-2H5V3H3zm4 14h2v-7H7v7zm4 0h2v-11h-2v11zm4 0h2v-4h-2v4z"/>
-            </svg>
-            Stadim
-        </a>
-        <nav>
-            <ul class="nav-links">
-                <li><a href="#tools">Kalkulator</a></li>
-                <li><a href="#features">Fitur</a></li>
-                <li><a href="#">Edukasi</a></li>
-                <li><a href="#">Tentang</a></li>
-            </ul>
-        </nav>
-    </div>
+
+<header class="navbar" data-nav>
+  <div class="container navbar-container">
+    <a href="/" class="logo">
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 24 24"
+        fill="currentColor"
+        aria-hidden="true"
+      >
+        <path d="M3 3v18h18v-2H5V3H3zm4 14h2v-7H7v7zm4 0h2v-11h-2v11zm4 0h2v-4h-2v4z"></path>
+      </svg>
+      Stadim
+    </a>
+
+    <button
+      type="button"
+      class="nav-toggle"
+      data-nav-toggle
+      aria-expanded="false"
+      aria-controls="primary-nav"
+      aria-label="Buka menu"
+    >
+      <span class="nav-toggle-bar"></span>
+      <span class="nav-toggle-bar"></span>
+      <span class="nav-toggle-bar"></span>
+    </button>
+
+    <nav id="primary-nav" class="nav-panel" data-nav-panel aria-label="Navigasi utama">
+      <ul class="nav-links">
+        <li><a href="/#tools">Kalkulator</a></li>
+        <li><a href="/#features">Fitur</a></li>
+        <li>
+          <a href="/edukasi" aria-current={current('/edukasi') ? 'page' : undefined}>Edukasi</a>
+        </li>
+        <li>
+          <a href="/tentang" aria-current={current('/tentang') ? 'page' : undefined}>Tentang</a>
+        </li>
+      </ul>
+    </nav>
+  </div>
 </header>
+
+<script>
+  import { initNavMenu } from '../lib/ui/navMenu';
+  initNavMenu();
+</script>

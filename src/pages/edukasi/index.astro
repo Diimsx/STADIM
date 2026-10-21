@@ -1,0 +1,111 @@
+---
+import ContentPageLayout from '../../layouts/ContentPageLayout.astro';
+
+const planned = [
+  'Cara membaca nilai-p dan taraf signifikansi',
+  'Koefisien korelasi (r) dan koefisien determinasi (R²)',
+  'Apa itu skor-z dan kurva normal',
+  'Kapan memakai uji-t, dan memilih antara Student dan Welch',
+];
+---
+
+<ContentPageLayout
+  title="Edukasi Statistika | Stadim"
+  heading="Edukasi"
+  crumb="Edukasi"
+  description="Panduan konsep statistika dalam bahasa Indonesia untuk membantu Anda memahami arti angka, bukan hanya menghitungnya."
+>
+  <section class="block">
+    <h2>Tersedia sekarang</h2>
+    <a class="guide" href="/regresi-linear#faq">
+      <h3>Regresi Linear Sederhana</h3>
+      <p>
+        Penjelasan metode, rumus, cara membaca hasil, asumsi, dan pertanyaan yang sering diajukan
+        ada di bawah kalkulatornya.
+      </p>
+      <span class="more">Buka kalkulator dan panduan →</span>
+    </a>
+  </section>
+
+  <section class="block">
+    <h2>Akan datang</h2>
+    <p class="muted">Artikel berikut sedang direncanakan dan belum tersedia.</p>
+    <ul class="planned">
+      {
+        planned.map((t) => (
+          <li>
+            <span>{t}</span>
+            <span class="soon">Segera hadir</span>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+</ContentPageLayout>
+
+<style>
+  .block + .block {
+    margin-top: 48px;
+  }
+  h2 {
+    font-size: 1.4rem;
+    margin-bottom: 16px;
+  }
+  .muted {
+    color: var(--text-grey);
+    margin-bottom: 12px;
+  }
+  .guide {
+    display: block;
+    padding: 24px;
+    background: var(--bg-white);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-lg);
+    box-shadow: var(--shadow-sm);
+    transition:
+      border-color 0.2s ease,
+      box-shadow 0.2s ease;
+  }
+  .guide:hover {
+    border-color: var(--primary-blue);
+    box-shadow: var(--shadow-md);
+  }
+  .guide h3 {
+    font-size: 1.2rem;
+    margin-bottom: 8px;
+  }
+  .guide p {
+    color: var(--text-grey);
+    margin-bottom: 12px;
+  }
+  .more {
+    color: var(--primary-blue);
+    font-weight: 600;
+  }
+  .planned {
+    list-style: none;
+    border: 1px dashed var(--border-strong);
+    border-radius: var(--border-radius-lg);
+    background: var(--bg-off-white);
+  }
+  .planned li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 18px;
+    color: var(--text-medium);
+  }
+  .planned li + li {
+    border-top: 1px solid var(--border-color);
+  }
+  .soon {
+    flex-shrink: 0;
+    font-size: 0.75rem;
+    font-weight: 700;
+    font-family: var(--font-heading);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--text-grey);
+  }
+</style>

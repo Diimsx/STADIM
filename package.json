@@ -1,14 +1,34 @@
 {
-  "name": "hilarious-horizon",
+  "name": "stadim",
   "type": "module",
   "version": "0.0.1",
+  "private": true,
+  "description": "STADIM (Statistika Di Mana Saja) - kalkulator statistika berbasis web untuk mahasiswa dan peneliti.",
+  "engines": {
+    "node": ">=20.3.0"
+  },
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "check": "astro check",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
   },
   "dependencies": {
-    "astro": "^5.16.6"
+    "@astrojs/svelte": "^7.0.0",
+    "astro": "^5.16.6",
+    "svelte": "^5.0.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.4",
+    "prettier": "^3.4.0",
+    "prettier-plugin-astro": "^0.14.1",
+    "prettier-plugin-svelte": "^3.3.0",
+    "typescript": "^5.7.0",
+    "vitest": "^3.0.0"
   }
 }

@@ -6,86 +6,172 @@ import FeatureCard from '../components/FeatureCard.astro';
 ---
 
 <BaseLayout title="Stadim | Statistika Di Mana Saja">
-    <Hero />
+  <Hero />
 
-    <!-- TOOLS GRID -->
-    <section id="tools" class="tools-section">
-        <div class="container">
-            <h2 class="section-title">Pilih Alat Statistik Kamu</h2>
-            <p class="section-subtitle">Berbagai metode statistik standar siap membantu analisis data penelitian atau tugas akademis kamu.</p>
-            
-            <div class="tools-grid">
-                <ToolCard 
-                    title="Regresi Linear Sederhana" 
-                    description="Hitung hubungan antara dua variabel, buat model prediksi, dan lihat visualisasi grafik scatter plot secara otomatis."
-                    href="#"
-                    isActive={true}
-                    isPopular={true}
-                >
-                    <svg slot="icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 12l3-3 3 3 4-4M8 21l4-4 4 4M3 4h18M4 4h16v12a2 2 0 01-2 2H6a2 2 0 01-2-2V4z" />
-                        <path d="M6 18l12-12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-                    </svg>
-                </ToolCard>
+  <!-- TOOLS GRID -->
+  <section id="tools" class="tools-section">
+    <div class="container">
+      <h2 class="section-title">Pilih Alat Statistik Kamu</h2>
+      <p class="section-subtitle">
+        Berbagai metode statistik standar siap membantu analisis data penelitian atau tugas akademis
+        kamu.
+      </p>
 
-                <ToolCard 
-                    title="Uji T (T-Test) Independen" 
-                    description="Bandingkan rata-rata dari dua kelompok data yang tidak berpasangan untuk mengetahui perbedaan signifikan."
-                    comingSoon={true}
-                >
-                    <svg slot="icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-                    </svg>
-                </ToolCard>
+      <div class="tools-grid">
+        <ToolCard
+          title="Regresi Linear Sederhana"
+          description="Hitung hubungan antara dua variabel, buat model prediksi, dan lihat visualisasi grafik scatter plot secara otomatis."
+          href="/regresi-linear"
+          isActive={true}
+          isPopular={true}
+        >
+          <svg
+            slot="icon"
+            xmlns="http://www.w3.org/2000/svg"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M7 12l3-3 3 3 4-4M8 21l4-4 4 4M3 4h18M4 4h16v12a2 2 0 01-2 2H6a2 2 0 01-2-2V4z"
+            ></path>
+            <path d="M6 18l12-12" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            ></path>
+          </svg>
+        </ToolCard>
 
-                <ToolCard 
-                    title="Kalkulator Z-Score" 
-                    description="Hitung probabilitas area di bawah kurva lonceng standar atau cari nilai Z berdasarkan probabilitas."
-                    comingSoon={true}
-                >
-                    <svg slot="icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 8v8m-4-5v5m-4-2v2m-2 4h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
-                    </svg>
-                </ToolCard>
-            </div>
-        </div>
-    </section>
+        <ToolCard
+          title="Uji T (T-Test) Independen"
+          description="Bandingkan rata-rata dari dua kelompok data yang tidak berpasangan untuk mengetahui perbedaan signifikan."
+          comingSoon={true}
+        >
+          <svg
+            slot="icon"
+            xmlns="http://www.w3.org/2000/svg"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
+            ></path>
+          </svg>
+        </ToolCard>
 
-    <!-- FEATURES SECTION -->
-    <section id="features" class="features-section">
-        <div class="container">
-            <h2 class="section-title">Mengapa Memilih Stadim?</h2>
-            <p class="section-subtitle">Kami merancang Stadim khusus untuk mahasiswa dan peneliti yang membutuhkan kecepatan tanpa mengorbankan ketepatan.</p>
-            
-            <div class="features-grid">
-                <FeatureCard 
-                    title="Akurasi Akademis" 
-                    description="Algoritma perhitungan kami divalidasi dengan perangkat lunak statistik standar industri untuk memastikan hasil yang kredibel."
-                >
-                    <svg slot="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
-                </FeatureCard>
+        <ToolCard
+          title="Kalkulator Z-Score"
+          description="Hitung probabilitas area di bawah kurva lonceng standar atau cari nilai Z berdasarkan probabilitas."
+          comingSoon={true}
+        >
+          <svg
+            slot="icon"
+            xmlns="http://www.w3.org/2000/svg"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M16 8v8m-4-5v5m-4-2v2m-2 4h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"
+            ></path>
+          </svg>
+        </ToolCard>
+      </div>
+    </div>
+  </section>
 
-                <FeatureCard 
-                    title="Visualisasi Instan" 
-                    description="Bukan sekadar angka. Setiap perhitungan dilengkapi dengan grafik yang rapi dan siap untuk dimasukkan ke dalam dokumen Anda."
-                >
-                    <svg slot="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
-                </FeatureCard>
+  <!-- FEATURES SECTION -->
+  <section id="features" class="features-section">
+    <div class="container">
+      <h2 class="section-title">Mengapa Memilih Stadim?</h2>
+      <p class="section-subtitle">
+        Kami merancang Stadim khusus untuk mahasiswa dan peneliti yang membutuhkan kecepatan tanpa
+        mengorbankan ketepatan.
+      </p>
 
-                <FeatureCard 
-                    title="Interpretasi Hasil" 
-                    description="Kami membantu Anda memahami arti angka-angka tersebut dengan penjelasan naratif yang mudah dimengerti."
-                >
-                    <svg slot="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
-                </FeatureCard>
+      <div class="features-grid">
+        <FeatureCard
+          title="Akurasi Akademis"
+          description="Algoritma perhitungan kami divalidasi dengan perangkat lunak statistik standar industri untuk memastikan hasil yang kredibel."
+        >
+          <svg
+            slot="icon"
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            ><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg
+          >
+        </FeatureCard>
 
-                <FeatureCard 
-                    title="Tanpa Instalasi" 
-                    description="Akses langsung dari browser Anda kapan saja, di mana saja. Tidak perlu mengunduh aplikasi berat atau lisensi mahal."
-                >
-                    <svg slot="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
-                </FeatureCard>
-            </div>
-        </div>
-    </section>
+        <FeatureCard
+          title="Visualisasi Instan"
+          description="Bukan sekadar angka. Setiap perhitungan dilengkapi dengan grafik yang rapi dan siap untuk dimasukkan ke dalam dokumen Anda."
+        >
+          <svg
+            slot="icon"
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            ><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg
+          >
+        </FeatureCard>
+
+        <FeatureCard
+          title="Interpretasi Hasil"
+          description="Kami membantu Anda memahami arti angka-angka tersebut dengan penjelasan naratif yang mudah dimengerti."
+        >
+          <svg
+            slot="icon"
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            ><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path
+              d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg
+          >
+        </FeatureCard>
+
+        <FeatureCard
+          title="Tanpa Instalasi"
+          description="Akses langsung dari browser Anda kapan saja, di mana saja. Tidak perlu mengunduh aplikasi berat atau lisensi mahal."
+        >
+          <svg
+            slot="icon"
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            ><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline
+              points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg
+          >
+        </FeatureCard>
+      </div>
+    </div>
+  </section>
 </BaseLayout>
