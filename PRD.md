@@ -52,10 +52,18 @@
   - Visualisasi grafik kurva lonceng normal (Bell Curve SVG) dengan skala sumbu ganda
   - Interpretasi naratif bahasa Indonesia dan deteksi pencilan (outlier)
   - Unduh grafik PNG/SVG dan salin ringkasan hasil
+- [x] **Kalkulator Uji T Independen** (`/uji-t-independen`)
+  - Perbandingan dua kelompok: Student's t (varians sama) dan Welch's t (varians berbeda)
+  - Uji kesamaan varians F-test rasio
+  - Ukuran efek (Effect Size): Cohen's d dan Hedges' g (koreksi sampel kecil)
+  - Interval kepercayaan beda rata-rata (90%, 95%, 99%) dan hipotesis alternatif (dua arah / satu arah)
+  - Visualisasi grafik Group Comparison SVG (sebaran titik jitter, mean diamond, error bar 95% CI, braket signifikansi)
+  - Narasi interpretasi otomatis bahasa Indonesia dan rekomendasi metode
+  - Tabel hasil lengkap (Deskriptif, Student vs Welch, Kesamaan Varians & Efek)
+  - Menu ekspor lengkap (PNG, SVG, CSV, salin tabel TSV, salin narasi)
 
 ### 4.2. Direncanakan (belum diimplementasikan)
 
-- [ ] **Kalkulator Uji T Independen** — Student dan Welch
 - [ ] **Konten edukasi** — artikel individual per topik statistika
 - [ ] **Render rumus dengan KaTeX** — saat build, tanpa JS di klien
 - [ ] **Gambar OG default** (`og-default.png`) untuk berbagi sosial media

@@ -8,12 +8,12 @@ STADIM ("Statistika Di Mana Saja") adalah website kalkulator statistika berbahas
 
 ## Status saat ini
 
-- Landing page, kalkulator **Regresi Linear Sederhana** (`/regresi-linear`), dan kalkulator **Z-Score** (`/z-score`) selesai dan berfungsi.
+- Landing page, kalkulator **Regresi Linear Sederhana** (`/regresi-linear`), kalkulator **Z-Score** (`/z-score`), dan kalkulator **Uji T Independen** (`/uji-t-independen`) selesai dan berfungsi.
 - Halaman `/tentang` dan `/edukasi` (indeks) selesai.
-- Pustaka logika (`src/lib/`) mencakup modul stats, parse, format, tools, interpret, chart, dan export dengan 206 test hijau.
-- Komponen Svelte (DataInput, ResultTable, ScatterChart, ExportMenu, RegressionTool, ZScoreTool) berjalan sebagai island.
+- Pustaka logika (`src/lib/`) mencakup modul stats, parse, format, tools, interpret, chart, dan export dengan 229 test hijau.
+- Komponen Svelte (DataInput, ResultTable, ScatterChart, ExportMenu, RegressionTool, ZScoreTool, TTestTool) berjalan sebagai island.
 - Menu mobile dengan hamburger berfungsi (dengan dan tanpa JS).
-- Kartu _Uji T Independen_ berstatus "Segera Hadir" di beranda.
+- Tiga kalkulator utama aktif dan dapat diakses dari beranda.
 
 ## Stack
 
@@ -32,7 +32,7 @@ npm run dev          # dev server di http://localhost:4321
 npm run build        # build produksi ke ./dist
 npm run preview      # pratinjau hasil build
 npm run check        # astro check (tipe Astro/TS)
-npm test             # vitest run (175 test)
+npm test             # vitest run (229 test)
 npm run test:watch   # vitest mode watch
 npm run format       # prettier --write .
 npm run format:check # prettier --check .

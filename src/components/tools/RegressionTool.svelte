@@ -288,7 +288,14 @@
         </div>
 
         <div class="card">
-          <ExportMenu {chart} {tables} {interpretationText} {decimals} {locale} />
+          <ExportMenu
+            {chart}
+            {tables}
+            {interpretationText}
+            {decimals}
+            {locale}
+            filePrefix="stadim-regresi-linear"
+          />
         </div>
       </div>
     {/if}

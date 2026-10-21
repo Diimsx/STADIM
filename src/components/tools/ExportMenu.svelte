@@ -16,14 +16,22 @@
     interpretationText: string;
     decimals: number;
     locale: NumberLocale;
+    filePrefix?: string;
   }
 
-  let { chart, tables, interpretationText, decimals, locale }: Props = $props();
+  let {
+    chart,
+    tables,
+    interpretationText,
+    decimals,
+    locale,
+    filePrefix = 'stadim-analisis',
+  }: Props = $props();
 
   let status = $state('');
   let busy = $state(false);
 
-  const baseName = () => `stadim-regresi-linear-${dateStamp()}`;
+  const baseName = () => `${filePrefix}-${dateStamp()}`;
 
   async function run(label: string, action: () => Promise<void> | void) {
     busy = true;

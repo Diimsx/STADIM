@@ -33,16 +33,16 @@ flowchart TD
     style Fase0 fill:#D1FAE5,stroke:#065F46,stroke-width:2px;
     style Fase1 fill:#D1FAE5,stroke:#065F46,stroke-width:2px;
     style Fase2 fill:#D1FAE5,stroke:#065F46,stroke-width:2px;
-    style Fase3 fill:#DBEAFE,stroke:#2563EB,stroke-width:2px;
-    style Fase4 fill:#F1F5F9,stroke:#64748B,stroke-width:1px;
+    style Fase3 fill:#D1FAE5,stroke:#065F46,stroke-width:2px;
+    style Fase4 fill:#DBEAFE,stroke:#2563EB,stroke-width:2px;
     style Fase5 fill:#F1F5F9,stroke:#64748B,stroke-width:1px;
 ```
 
 - [x] **Fase 0: Fondasi & Setup Proyek** _(Selesai)_
 - [x] **Fase 1: Inti Statistik & Regresi Linear Sederhana (MVP)** _(Selesai)_
 - [x] **Fase 2: Kalkulator Z-Score & Distribusi Normal** _(Selesai)_
-- [ ] **Fase 3: Kalkulator Uji T Independen (Student & Welch)** _(Prioritas Selanjutnya)_
-- [ ] **Fase 4: Sistem Konten Edukasi & Render Formula Matematis**
+- [x] **Fase 3: Kalkulator Uji T Independen (Student & Welch)** _(Selesai)_
+- [ ] **Fase 4: Sistem Konten Edukasi & Render Formula Matematis** _(Prioritas Selanjutnya 🚀)_
 - [ ] **Fase 5: Optimasi SEO, Aksesibilitas, dan Rilis Produksi v1.0**
 
 ---
@@ -135,29 +135,30 @@ Tujuan: Menyediakan alat analisis skor standar (Z-Score), probabilitas kumulatif
 
 ---
 
-### Fase 3 — Kalkulator Uji T Independen (Two-Sample T-Test) (Prioritas Selanjutnya 🚀)
+### Fase 3 — Kalkulator Uji T Independen (Two-Sample T-Test) (Selesai ✅)
 
 Tujuan: Menguji signifikansi perbedaan rata-rata antara dua kelompok data independen (misal: kelas eksperimen vs kontrol).
 
 #### 3A. Logika Statistik (`src/lib/stats/ttest.ts`)
 
-- [ ] Uji T Dua Sampel Independen Klasik (Student's t-test untuk varians diasumsikan sama / pooled variance).
-- [ ] Uji T Welch (Welch's t-test untuk varians tidak sama / unpooled variance dengan penyesuaian derajat kebebasan Satterthwaite).
-- [ ] Uji Kesamaan Varians (Levene's test atau F-test ratio).
-- [ ] Perhitungan ukuran efek (Effect Size): Cohen's $d$ dan Hedges' $g$.
-- [ ] Interval kepercayaan untuk perbedaan rata-rata $(\bar{X}_1 - \bar{X}_2)$.
-- [ ] Test fixtures verifikasi terhadap `scipy.stats.ttest_ind`.
+- [x] Uji T Dua Sampel Independen Klasik (Student's t-test untuk varians diasumsikan sama / pooled variance).
+- [x] Uji T Welch (Welch's t-test untuk varians tidak sama / unpooled variance dengan penyesuaian derajat kebebasan Satterthwaite).
+- [x] Uji Kesamaan Varians (F-test ratio dengan penanganan varians nol).
+- [x] Perhitungan ukuran efek (Effect Size): Cohen's $d$ dan Hedges' $g$ (koreksi sampel kecil).
+- [x] Interval kepercayaan untuk perbedaan rata-rata $(\bar{X}_1 - \bar{X}_2)$ pada Student dan Welch.
+- [x] Test fixtures verifikasi terhadap `scipy.stats.ttest_ind` dan `scipy.stats.f` (11 unit test).
 
 #### 3B. Visualisasi & UI
 
-- [ ] Visualisasi Boxplot perbandingan dua kelompok atau diagram mean $\pm$ interval kepercayaan.
-- [ ] Modul interpretasi otomatis dalam bahasa Indonesia (keputusan tolak/gagal tolak $H_0$ dan penjelasan ukuran efek).
-- [ ] Komponen Svelte `TTestTool.svelte` dan rute halaman `src/pages/uji-t-independen.astro`.
-- [ ] Mengaktifkan tautan kartu Uji T di landing page beranda.
+- [x] Visualisasi Group Comparison SVG (`src/lib/chart/groupComparison.ts`): sebaran titik jitter, marker rata-rata berlian, error bar 95% CI, dan braket signifikansi.
+- [x] Modul interpretasi otomatis dalam bahasa Indonesia (`src/lib/interpret/ttest.ts`): rekomendasi Welch vs Student, ringkasan deskriptif, uji hipotesis satu & dua arah, dan asumsi.
+- [x] Komponen Svelte 5 island `src/components/tools/TTestTool.svelte` dengan preset contoh (Metode Mengajar & Uji Obat), metrik interaktif, dan ekspor multi-format (PNG, SVG, CSV, salin tabel/teks).
+- [x] Halaman `src/pages/uji-t-independen.astro` dengan artikel teori, rumus, dan Schema.org FAQ.
+- [x] Mengaktifkan tautan kartu Uji T di landing page beranda (`src/pages/index.astro`), `tentang.astro`, dan `edukasi/index.astro`.
 
 ---
 
-### Fase 4 — Konten Edukasi & Formula Matematis
+### Fase 4 — Konten Edukasi & Formula Matematis (Prioritas Selanjutnya 🚀)
 
 Tujuan: Membangun basis pengetahuan konsep statistika yang mudah dipahami mahasiswa.
 
@@ -190,9 +191,10 @@ Tujuan: Menjamin performa sempurna, kemudahan penemuan di mesin pencari, dan sta
 
 ## Log Perubahan Rencana
 
-| Tanggal         | Versi | Catatan                                                                                                                                                                           |
-| --------------- | ----- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **18 Okt 2026** | 0.1   | Perancangan awal fondasi proyek dan arsitektur modular.                                                                                                                           |
-| **20 Okt 2026** | 0.2   | Implementasi pustaka matematika dan alat regresi linear (Fase 0 & 1).                                                                                                             |
-| **21 Okt 2026** | 1.0   | Sinkronisasi repositori: perapihan kode, verifikasi 175 unit test hijau, build statis terverifikasi, dan pembaharuan dokumen `PRD.md`, `CLAUDE.md`, `design.md`, serta `plan.md`. |
-| **21 Okt 2026** | 1.1   | Penyelesaian Fase 2: Kalkulator Z-Score, generator grafik Bell Curve SVG, modul interpretasi, halaman `/z-score`, dan 206 unit test hijau.                                        |
+| Tanggal         | Versi | Catatan                                                                                                                                                                            |
+| --------------- | ----- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **18 Okt 2026** | 0.1   | Perancangan awal fondasi proyek dan arsitektur modular.                                                                                                                            |
+| **20 Okt 2026** | 0.2   | Implementasi pustaka matematika dan alat regresi linear (Fase 0 & 1).                                                                                                              |
+| **21 Okt 2026** | 1.0   | Sinkronisasi repositori: perapihan kode, verifikasi 175 unit test hijau, build statis terverifikasi, dan pembaharuan dokumen `PRD.md`, `CLAUDE.md`, `design.md`, serta `plan.md`.  |
+| **21 Okt 2026** | 1.1   | Penyelesaian Fase 2: Kalkulator Z-Score, generator grafik Bell Curve SVG, modul interpretasi, halaman `/z-score`, dan 206 unit test hijau.                                         |
+| **21 Okt 2026** | 1.2   | Penyelesaian Fase 3: Kalkulator Uji T Independen (Student & Welch), visualisasi Group Comparison SVG, Cohen's d & Hedges' g, halaman `/uji-t-independen`, dan 229 unit test hijau. |

@@ -8,7 +8,7 @@ import { formatNumber, formatP, type NumberLocale } from '../format/number';
 export type Cell = string | number | { p: number };
 
 export interface ResultTable {
-  id: 'summary' | 'coefficients' | 'anova' | 'residuals';
+  id: string;
   title: string;
   headers: string[];
   rows: Cell[][];

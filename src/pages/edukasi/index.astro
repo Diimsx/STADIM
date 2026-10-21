@@ -4,8 +4,8 @@ import ContentPageLayout from '../../layouts/ContentPageLayout.astro';
 const planned = [
   'Cara membaca nilai-p dan taraf signifikansi',
   'Koefisien korelasi (r) dan koefisien determinasi (R²)',
-  'Apa itu skor-z dan kurva normal',
-  'Kapan memakai uji-t, dan memilih antara Student dan Welch',
+  'Uji Normalitas data (Shapiro-Wilk dan Kolmogorov-Smirnov)',
+  'Analisis Varians Satu Arah (One-Way ANOVA)',
 ];
 ---
 
@@ -31,6 +31,14 @@ const planned = [
         <p>
           Konsep skor standar, membaca persentil, aturan empiris 68-95-99,7, dan visualisasi area
           kurva lonceng Gauss.
+        </p>
+        <span class="more">Buka kalkulator dan panduan →</span>
+      </a>
+      <a class="guide" href="/uji-t-independen#faq">
+        <h3>Uji T Independen (Two-Sample T-Test)</h3>
+        <p>
+          Perbandingan rata-rata dua kelompok, Student vs Welch, interpretasi nilai-p, ukuran efek
+          Cohen's d, dan asumsi.
         </p>
         <span class="more">Buka kalkulator dan panduan →</span>
       </a>

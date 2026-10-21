@@ -1,0 +1,226 @@
+---
+import ToolPageLayout from '../layouts/ToolPageLayout.astro';
+import TTestTool from '../components/tools/TTestTool.svelte';
+
+const faq = [
+  {
+    q: 'Apa perbedaan antara Uji T Student dan Uji T Welch?',
+    a: 'Uji T Student mengasumsikan bahwa kedua kelompok memiliki varians populasi yang sama (homogenitas varians) dan menggabungkan variansnya (pooled variance). Sebaliknya, Uji T Welch tidak memerlukan asumsi kesamaan varians (unpooled variance) dan menyesuaikan derajat kebebasan (df) menggunakan pendekatan Welch-Satterthwaite. Welch lebih tahan terhadap pelanggaran varians dan perbedaan ukuran sampel.',
+  },
+  {
+    q: 'Kapan sebaiknya menggunakan Uji T Welch dibanding Student?',
+    a: 'Banyak ahli statistik modern (seperti Ruxton 2006 dan Delacre et al. 2017) merekomendasikan penggunaan Uji T Welch sebagai metode default utama untuk membandingkan dua kelompok independen, karena Welch memiliki tingkat galat Tipe I yang jauh lebih terkontrol saat varians berbeda, namun hampir sama kuatnya dengan Student saat varians sama.',
+  },
+  {
+    q: 'Bagaimana cara menentukan arah hipotesis (satu arah vs dua arah)?',
+    a: 'Gunakan hipotesis dua arah (two-sided, H₁: μ₁ ≠ μ₂) jika Anda hanya ingin mengetahui apakah ada perbedaan antara kedua kelompok tanpa berasumsi kelompok mana yang lebih unggul. Gunakan hipotesis satu arah (one-sided: greater atau less) jika Anda memiliki landasan teori kuat sebelumnya bahwa salah satu kelompok pasti lebih tinggi atau lebih rendah.',
+  },
+  {
+    q: "Apa makna ukuran efek (Cohen's d dan Hedges' g)?",
+    a: "Ukuran efek mengukur besarnya perbedaan nyata antara dua kelompok dalam satuan standar deviasi, terlepas dari ukuran sampel. Nilai d sekitar 0,2 tergolong kecil, 0,5 sedang, dan 0,8 besar. Hedges' g memberikan koreksi khusus untuk sampel kecil (n < 20) agar estimasi besaran efek tidak bias.",
+  },
+  {
+    q: 'Asumsi apa saja yang harus dipenuhi sebelum melakukan uji T independen?',
+    a: 'Ada 4 asumsi utama: (1) Independensi antar pengamatan, (2) Skala data kontinu (interval/rasio), (3) Distribusi normal pada masing-masing kelompok (dapat dilonggarkan jika n > 30 berkat Teorema Limit Pusat), dan (4) Homogenitas varians (hanya wajib untuk Student, dapat diabaikan jika memakai Welch).',
+  },
+  {
+    q: 'Apakah data saya disimpan ke server saat menghitung?',
+    a: 'Tidak sama sekali. Seluruh algoritma komputasi statistik dan pembuatan grafik berjalan 100% di browser Anda menggunakan JavaScript murni. Data penelitian Anda sepenuhnya privat dan tidak dikirim ke server mana pun.',
+  },
+];
+---
+
+<ToolPageLayout
+  title="Kalkulator Uji T Independen Online (Two-Sample T-Test) | Stadim"
+  heading="Kalkulator Uji T Independen (Two-Sample T-Test)"
+  crumb="Uji T Independen"
+  description="Hitung Uji T dua sampel independen (Student's t dan Welch's t), uji kesamaan varians F, ukuran efek Cohen's d & Hedges' g, interval kepercayaan, dan grafik interaktif di peramban."
+  applicationName="Stadim - Kalkulator Uji T Independen"
+  faq={faq}
+>
+  <TTestTool client:load />
+
+  <Fragment slot="content">
+    <article class="prose">
+      <h2>Apa itu Uji T Dua Sampel Independen?</h2>
+      <p>
+        <strong>Uji T Sampel Independen (Two-Sample Independent T-Test)</strong> adalah prosedur statistik
+        parametrik yang digunakan untuk menguji apakah rata-rata (<em>mean</em>) dari dua kelompok
+        populasi yang saling bebas berbeda secara signifikan ataukah perbedaan yang teramati hanya
+        terjadi secara kebetulan karena variasi acak sampling.
+      </p>
+      <p>Contoh penerapan umum dalam penelitian:</p>
+      <ul>
+        <li>
+          Membandingkan rata-rata nilai ujian siswa kelas eksperimen (metode baru) dengan kelas
+          kontrol.
+        </li>
+        <li>
+          Menguji perbedaan tekanan darah pasien yang diberi obat aktif vs pasien penerima plasebo.
+        </li>
+        <li>
+          Membandingkan rata-rata gaji karyawan pria dan wanita pada tingkat jabatan yang setara.
+        </li>
+      </ul>
+
+      <h2>Rumus yang Digunakan</h2>
+      <div class="formula">
+        <code>Uji T Student (Pooled Variance):</code>
+        <code>t = (x̄₁ − x̄₂) / (sp · √(1/n₁ + 1/n₂)), df = n₁ + n₂ − 2</code>
+        <code>sp² = [ (n₁ − 1)s₁² + (n₂ − 1)s₂² ] / (n₁ + n₂ − 2)</code>
+        <br />
+        <code>Uji T Welch (Unpooled Variance - Direkomendasikan):</code>
+        <code>t = (x̄₁ − x̄₂) / √(s₁²/n₁ + s₂²/n₂)</code>
+        <code>df = (s₁²/n₁ + s₂²/n₂)² / [ (s₁²/n₁)²/(n₁ − 1) + (s₂²/n₂)²/(n₂ − 1) ]</code>
+        <br />
+        <code>Ukuran Efek (Effect Size):</code>
+        <code>Cohen's d = (x̄₁ − x̄₂) / sp</code>
+        <code>Hedges' g = Cohen's d · [ 1 − 3 / (4(n₁ + n₂ − 2) − 1) ]</code>
+      </div>
+
+      <h2>Student's t vs. Welch's t: Mengapa Welch Direkomendasikan?</h2>
+      <p>
+        Secara historis, Uji T Student adalah metode paling populer yang diajarkan dalam buku teks
+        dasar. Namun, Uji T Student sangat rentan terhadap ketidakseimbangan varians (<em
+          >heteroscedasticity</em
+        >), terutama jika ukuran sampel kedua kelompok berbeda (n₁ ≠ n₂). Pelanggaran ini dapat
+        melipatgandakan laju galat Tipe I (positif palsu).
+      </p>
+      <p>
+        Uji T Welch mengatasi kelemahan ini dengan tidak menggabungkan varians dan menghitung
+        derajat kebebasan terkoreksi secara matematis. Berbagai literatur statistik modern (Ruxton,
+        2006; Delacre et al., 2017) merekomendasikan untuk <strong
+          >selalu menggunakan Uji T Welch sebagai pilihan utama</strong
+        >, karena Welch mempertahankan kekuatan uji yang setara saat varians sama dan tetap andal
+        saat varians berbeda.
+      </p>
+
+      <h2>Ukuran Efek (Cohen's d & Hedges' g)</h2>
+      <p>
+        Nilai-p hanya menjawab pertanyaan: <em
+          >"Apakah ada perbedaan yang signifikan secara statistik?"</em
+        >
+        Namun, nilai-p sangat dipengaruhi oleh ukuran sampel. Pada sampel yang sangat besar, perbedaan
+        kecil yang tidak berarti di lapangan pun bisa menghasilkan nilai-p &lt; 0,05.
+      </p>
+      <p>
+        Oleh karena itu, ukuran efek (<em>effect size</em>) wajib dilaporkan untuk menjawab: <em
+          >"Seberapa besar perbedaan tersebut secara praktis?"</em
+        >
+      </p>
+      <ul>
+        <li><strong>d ≈ 0,2:</strong> Efek kecil (<em>small effect</em>)</li>
+        <li><strong>d ≈ 0,5:</strong> Efek sedang (<em>medium effect</em>)</li>
+        <li><strong>d ≥ 0,8:</strong> Efek besar (<em>large effect</em>)</li>
+      </ul>
+
+      <h2>Asumsi yang Perlu Diperiksa</h2>
+      <ul>
+        <li>
+          <strong>Independensi:</strong> Pengamatan antar kelompok dan di dalam kelompok harus saling
+          bebas (tidak berpasangan).
+        </li>
+        <li>
+          <strong>Skala Pengukuran:</strong> Data yang diukur bertipe numerik kontinu (skala interval
+          atau rasio).
+        </li>
+        <li>
+          <strong>Normalitas:</strong> Data tiap kelompok idealnya berdistribusi normal. Berdasarkan Teorema
+          Limit Pusat, asumsi ini tidak kritis jika ukuran sampel masing-masing kelompok cukup besar (n
+          &gt; 30).
+        </li>
+        <li>
+          <strong>Homogenitas Varians:</strong> Varians kedua kelompok sama (hanya diperlukan untuk Student's
+          t; diabaikan jika memakai Welch's t).
+        </li>
+      </ul>
+
+      <h2>Akurasi Perhitungan</h2>
+      <p>
+        Pustaka komputasi Stadim diuji secara ketat terhadap pustaka ilmiah Python <code
+          >scipy.stats.ttest_ind</code
+        >
+        dan <code>scipy.stats.f</code>. Hasil statistik t, derajat kebebasan (df), nilai-p, uji F
+        kesamaan varians, dan interval kepercayaan diverifikasi memiliki presisi numerik hingga
+        taraf desimal tertinggi.
+      </p>
+
+      <h2 id="faq">Pertanyaan yang sering diajukan</h2>
+      {
+        faq.map((f) => (
+          <details class="faq">
+            <summary>{f.q}</summary>
+            <p>{f.a}</p>
+          </details>
+        ))
+      }
+    </article>
+  </Fragment>
+</ToolPageLayout>
+
+<style>
+  .prose {
+    max-width: 800px;
+    margin: 48px auto 0;
+    padding-top: 32px;
+    border-top: 1px solid var(--border-color);
+  }
+  .prose h2 {
+    font-size: 1.35rem;
+    margin-top: 32px;
+    margin-bottom: 12px;
+  }
+  .prose h2:first-of-type {
+    margin-top: 0;
+  }
+  .prose p,
+  .prose li {
+    font-size: 0.95rem;
+    line-height: 1.65;
+    color: var(--text-dark);
+  }
+  .prose ul {
+    margin: 12px 0 16px 24px;
+  }
+  .prose li + li {
+    margin-top: 6px;
+  }
+  .formula {
+    background: var(--bg-light);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-md);
+    padding: 16px;
+    margin: 16px 0;
+    overflow-x: auto;
+  }
+  .formula code {
+    display: block;
+    font-size: 0.875rem;
+    font-family: monospace;
+    color: var(--text-dark);
+    margin-bottom: 6px;
+    white-space: pre-wrap;
+  }
+  .formula code:last-of-type {
+    margin-bottom: 0;
+  }
+  details.faq {
+    background: var(--bg-white);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-md);
+    padding: 12px 16px;
+    margin-top: 12px;
+  }
+  details.faq summary {
+    font-weight: 600;
+    cursor: pointer;
+    color: var(--primary-dark);
+    font-size: 0.95rem;
+  }
+  details.faq p {
+    margin-top: 8px;
+    color: var(--text-dark);
+    font-size: 0.9rem;
+    line-height: 1.5;
+  }
+</style>
