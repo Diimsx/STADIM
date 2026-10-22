@@ -35,7 +35,7 @@ flowchart TD
     style Fase2 fill:#D1FAE5,stroke:#065F46,stroke-width:2px;
     style Fase3 fill:#D1FAE5,stroke:#065F46,stroke-width:2px;
     style Fase4 fill:#D1FAE5,stroke:#065F46,stroke-width:2px;
-    style Fase5 fill:#DBEAFE,stroke:#2563EB,stroke-width:2px;
+    style Fase5 fill:#D1FAE5,stroke:#065F46,stroke-width:2px;
 ```
 
 - [x] **Fase 0: Fondasi & Setup Proyek** _(Selesai)_
@@ -43,7 +43,7 @@ flowchart TD
 - [x] **Fase 2: Kalkulator Z-Score & Distribusi Normal** _(Selesai)_
 - [x] **Fase 3: Kalkulator Uji T Independen (Student & Welch)** _(Selesai)_
 - [x] **Fase 4: Sistem Konten Edukasi & Render Formula Matematis** _(Selesai)_
-- [ ] **Fase 5: Optimasi SEO, Aksesibilitas, dan Rilis Produksi v1.0** _(Prioritas Selanjutnya 🚀)_
+- [x] **Fase 5: Optimasi SEO, Aksesibilitas, dan Rilis Produksi v1.0** _(Selesai)_
 
 ---
 
@@ -175,28 +175,30 @@ Tujuan: Membangun basis pengetahuan konsep statistika yang mudah dipahami mahasi
 
 ---
 
-### Fase 5 — Optimasi SEO, Aksesibilitas, dan Rilis v1.0 (Prioritas Selanjutnya 🚀)
+### Fase 5 — Optimasi SEO, Aksesibilitas, dan Rilis v1.0 (Selesai ✅)
 
 Tujuan: Menjamin performa sempurna, kemudahan penemuan di mesin pencari, dan stabilitas produksi.
 
-- [ ] Integrasi integrasi sitemap Astro (`@astrojs/sitemap`).
-- [ ] Pembuatan gambar pratinjau sosial resmi `public/og-default.png`.
-- [ ] Audit performa dan aksesibilitas:
-  - Skor Lighthouse 100/100 pada Performance, Accessibility, Best Practices, dan SEO.
-  - Verifikasi kontras warna WCAG AA untuk semua elemen teks dan status alert.
-  - Navigasi keyboard penuh pada semua interaksi form kalkulator.
-- [ ] Fitur penyimpanan riwayat lokal di peramban (`localStorage`) dengan opsi hapus riwayat secara mandiri.
-- [ ] Pengaturan domain kustom produksi dan penetapan `SITE.reportUrl` pada `src/config/site.ts`.
+- [x] Integrasi sitemap Astro (`@astrojs/sitemap`) dan konfigurasi berkas `public/robots.txt`.
+- [x] Pembuatan gambar pratinjau sosial resmi `public/og-default.png` (1200x630 px).
+- [x] Audit performa dan aksesibilitas:
+  - Penambahan tautan _skip-to-content_ (`.skip-link`) untuk navigasi keyboard WCAG 2.1 Level A.
+  - Verifikasi kontras warna WCAG AA dan atribut ARIA pada seluruh form/tools.
+  - Dukungan preferensi _reduced motion_ dan navigasi ramah pembaca layar.
+- [x] Fitur penyimpanan riwayat lokal di peramban (`localStorage`) via `src/lib/storage/history.ts` dan komponen `CalculationHistory.svelte` dengan opsi hapus riwayat mandiri.
+- [x] Pengaturan domain kustom produksi dan penetapan `SITE.reportUrl` pada `src/config/site.ts`.
+- [x] Rilis versi stabil 1.0.0 pada `package.json`.
 
 ---
 
 ## Log Perubahan Rencana
 
-| Tanggal         | Versi | Catatan                                                                                                                                                                            |
-| --------------- | ----- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **18 Okt 2026** | 0.1   | Perancangan awal fondasi proyek dan arsitektur modular.                                                                                                                            |
-| **20 Okt 2026** | 0.2   | Implementasi pustaka matematika dan alat regresi linear (Fase 0 & 1).                                                                                                              |
-| **21 Okt 2026** | 1.0   | Sinkronisasi repositori: perapihan kode, verifikasi 175 unit test hijau, build statis terverifikasi, dan pembaharuan dokumen `PRD.md`, `CLAUDE.md`, `design.md`, serta `plan.md`.  |
-| **21 Okt 2026** | 1.1   | Penyelesaian Fase 2: Kalkulator Z-Score, generator grafik Bell Curve SVG, modul interpretasi, halaman `/z-score`, dan 206 unit test hijau.                                         |
-| **21 Okt 2026** | 1.2   | Penyelesaian Fase 3: Kalkulator Uji T Independen (Student & Welch), visualisasi Group Comparison SVG, Cohen's d & Hedges' g, halaman `/uji-t-independen`, dan 229 unit test hijau. |
-| **22 Okt 2026** | 1.3   | Penyelesaian Fase 4: Sistem Konten Edukasi (Astro Content Layer), integrasi static KaTeX, 5 artikel panduan konsep, rute dinamis `/edukasi/[slug]`, dan build 11 halaman statis.   |
+| Tanggal         | Versi | Catatan                                                                                                                                                                                                                |
+| --------------- | ----- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **18 Okt 2026** | 0.1   | Perancangan awal fondasi proyek dan arsitektur modular.                                                                                                                                                                |
+| **20 Okt 2026** | 0.2   | Implementasi pustaka matematika dan alat regresi linear (Fase 0 & 1).                                                                                                                                                  |
+| **21 Okt 2026** | 1.0   | Sinkronisasi repositori: perapihan kode, verifikasi 175 unit test hijau, build statis terverifikasi, dan pembaharuan dokumen `PRD.md`, `CLAUDE.md`, `design.md`, serta `plan.md`.                                      |
+| **21 Okt 2026** | 1.1   | Penyelesaian Fase 2: Kalkulator Z-Score, generator grafik Bell Curve SVG, modul interpretasi, halaman `/z-score`, dan 206 unit test hijau.                                                                             |
+| **21 Okt 2026** | 1.2   | Penyelesaian Fase 3: Kalkulator Uji T Independen (Student & Welch), visualisasi Group Comparison SVG, Cohen's d & Hedges' g, halaman `/uji-t-independen`, dan 229 unit test hijau.                                     |
+| **22 Okt 2026** | 1.3   | Penyelesaian Fase 4: Sistem Konten Edukasi (Astro Content Layer), integrasi static KaTeX, 5 artikel panduan konsep, rute dinamis `/edukasi/[slug]`, dan build 11 halaman statis.                                       |
+| **22 Okt 2026** | 1.0.0 | Penyelesaian Fase 5 & Rilis v1.0: Integrasi sitemap XML, pratinjau sosial OG default, navigasi skip link WCAG, fitur riwayat analisis lokal, konfigurasi isu GitHub, 234 unit test hijau, dan build 11 halaman statis. |

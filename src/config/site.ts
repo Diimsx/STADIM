@@ -6,8 +6,7 @@ export const SITE = {
   name: 'Stadim',
   tagline: 'Statistika Di Mana Saja',
   /**
-   * URL tempat pengguna melaporkan hasil yang tidak cocok (mis. halaman issues repositori, formulir, atau mailto:).
-   * Kosong = halaman Tentang menampilkan pemberitahuan bahwa kanalnya belum tersedia.
+   * URL tempat pengguna melaporkan hasil yang tidak cocok (halaman issues repositori GitHub).
    */
-  reportUrl: '',
+  reportUrl: 'https://github.com/Diimsx/STADIM/issues',
 } as const;

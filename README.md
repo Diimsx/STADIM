@@ -4,9 +4,12 @@ Kalkulator statistika berbasis web untuk mahasiswa dan peneliti di Indonesia. Se
 
 ## Fitur
 
-- **Kalkulator Regresi Linear Sederhana**: Model prediksi $ŷ = b_0 + b_1 x$, tabel ANOVA, koefisien determinasi ($R^2$), interval kepercayaan, interpretasi otomatis dalam bahasa Indonesia, dan visualisasi scatter plot interaktif.
-- **Halaman Edukasi & Panduan**: Materi dan konsep dasar statistika untuk mahasiswa dan peneliti.
-- **Ekspor Data**: Mendukung ekspor hasil analisis ke format CSV dan tabel.
+- **Kalkulator Regresi Linear Sederhana** (`/regresi-linear`): Model prediksi $ŷ = b_0 + b_1 x$, tabel ANOVA, koefisien korelasi ($r$), koefisien determinasi ($R^2$), interval kepercayaan, interpretasi otomatis dalam bahasa Indonesia, dan visualisasi scatter plot SVG interaktif.
+- **Kalkulator Z-Score & Distribusi Normal** (`/z-score`): Skor baku $Z$, area ekor kurva normal standar, probabilitas antara dua nilai, invers persentil, dan grafik Bell Curve SVG interaktif.
+- **Kalkulator Uji T Independen** (`/uji-t-independen`): Student's t (_pooled variance_) dan Welch's t (_unpooled variance_), uji kesamaan varians rasio F, ukuran efek Cohen's $d$ dan Hedges' $g$, serta grafik perbandingan kelompok.
+- **Portal Edukasi & Formula KaTeX** (`/edukasi`): 5 artikel panduan konsep dasar statistika (Nilai-p, Korelasi vs Regresi, Uji T Welch, Asumsi Klasik, Z-Score) dengan formula matematika KaTeX waktu build.
+- **Riwayat Perhitungan Lokal**: Tersimpan secara privat di `localStorage` peramban Anda dengan kontrol penghapusan mandiri.
+- **Ekspor Data Multi-Format**: Mendukung ekspor ke format CSV, salin tabel TSV ke Excel/Sheets, unduh gambar PNG, dan grafik SVG.
 
 ## Stack
 

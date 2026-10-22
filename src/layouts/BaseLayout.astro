@@ -62,8 +62,9 @@ const imageUrl = new URL(image, Astro.site ?? Astro.url);
     />
   </head>
   <body>
+    <a href="#main-content" class="skip-link">Lewati ke konten utama</a>
     <Navbar />
-    <main>
+    <main id="main-content">
       <slot />
     </main>
     <Footer />

@@ -23,6 +23,8 @@
     downloadBlob,
     dateStamp,
   } from '../../lib/export/browser';
+  import CalculationHistory from './CalculationHistory.svelte';
+  import { saveHistoryItem } from '../../lib/storage/history';
 
   // Mode Tab: 'single' | 'between' | 'inverse'
   let activeTab = $state<'single' | 'between' | 'inverse'>('single');
@@ -52,6 +54,7 @@
 
   // Notifikasi salin / unduh
   let feedbackMessage = $state('');
+  let historyComp = $state<{ notifyNewCalculation: () => void } | undefined>();
 
   function showFeedback(msg: string) {
     feedbackMessage = msg;
@@ -251,6 +254,13 @@
     try {
       await copyText(text);
       showFeedback('Ringkasan hasil disalin ke clipboard.');
+      saveHistoryItem({
+        tool: 'zscore',
+        toolName: 'Z-Score',
+        summary: text,
+        url: '/z-score',
+      });
+      historyComp?.notifyNewCalculation();
     } catch (e) {
       alert((e as Error).message);
     }
@@ -714,6 +724,8 @@
       {/if}
     </div>
   </div>
+
+  <CalculationHistory filterTool="zscore" bind:this={historyComp} />
 </div>
 
 <style>

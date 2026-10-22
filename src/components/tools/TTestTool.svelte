@@ -2,10 +2,12 @@
   import { tick } from 'svelte';
   import ResultTable from './ResultTable.svelte';
   import ExportMenu from './ExportMenu.svelte';
+  import CalculationHistory from './CalculationHistory.svelte';
   import { buildGroupComparisonSvg } from '../../lib/chart';
   import { formatNumber, formatP, type NumberLocale } from '../../lib/format/number';
   import { interpretTTest, type TTestInterpretation } from '../../lib/interpret';
   import type { TTestAlternative } from '../../lib/stats/ttest';
+  import { saveHistoryItem } from '../../lib/storage/history';
   import {
     analyzeIndependentTTest,
     buildTTestTables,
@@ -29,6 +31,7 @@
   let outcome = $state<TTestAnalysisOutcome | null>(null);
   let calculatedKey = $state('');
   let announcement = $state('');
+  let historyComp = $state<{ notifyNewCalculation: () => void } | undefined>();
 
   let resultsEl = $state<HTMLElement | undefined>();
   let headingEl = $state<HTMLHeadingElement | undefined>();
@@ -92,6 +95,13 @@
           ? outcome.result.welch
           : outcome.result.student;
       announcement = `Uji T selesai. Beda rata-rata = ${fmt(outcome.result.meanDifference)}, t = ${fmt(activeMethod.t)}, p = ${formatP(activeMethod.p, { decimals, locale })}.`;
+      saveHistoryItem({
+        tool: 'ttest',
+        toolName: 'Uji T Independen',
+        summary: `Δ = ${fmt(outcome.result.meanDifference)}, t = ${fmt(activeMethod.t)}, p = ${formatP(activeMethod.p, { decimals, locale })}`,
+        url: '/uji-t-independen',
+      });
+      historyComp?.notifyNewCalculation();
     } else {
       announcement = outcome.messages[0] ?? 'Data belum dapat dihitung.';
     }
@@ -229,6 +239,8 @@
       </button>
       <button type="button" class="chip-btn" onclick={reset}>Reset</button>
     </div>
+
+    <CalculationHistory filterTool="ttest" bind:this={historyComp} />
   </section>
 
   <!-- Sisi Kanan: Hasil Analisis -->

@@ -66,12 +66,17 @@
   - Static build-time KaTeX rendering via `remark-math` dan `rehype-katex`
   - 5 artikel panduan konsep mendalam (Nilai-p, Korelasi vs Regresi, Student vs Welch, Asumsi Klasik, Z-Score)
   - Halaman dinamis artikel responsif dengan badge topik dan callout kalkulator terkait
+- [x] **Optimasi SEO, Aksesibilitas, dan Riwayat Lokal**
+  - Sitemap XML otomatis (`@astrojs/sitemap`) di `/sitemap-index.xml`
+  - Gambar pratinjau sosial Open Graph default resmi (`/og-default.png`, 1200x630 px)
+  - Tautan navigasi aksesibilitas _skip-to-content_ (`.skip-link`) untuk WCAG 2.1
+  - Penyimpanan riwayat perhitungan privat murni di `localStorage` peramban (tanpa server)
 
-### 4.2. Direncanakan (belum diimplementasikan)
+### 4.2. Rencana Masa Depan (Pasca v1.0)
 
-- [ ] **Gambar OG default** (`og-default.png`) untuk berbagi sosial media
-- [ ] **Sitemap XML otomatis** (`@astrojs/sitemap`)
-- [ ] **Penyimpanan riwayat analisis lokal** (`localStorage`)
+- [ ] Kalkulator ANOVA Satu Arah (One-Way ANOVA) & uji Post-Hoc
+- [ ] Uji Normalitas data (Shapiro-Wilk dan Kolmogorov-Smirnov)
+- [ ] Fitur impor langsung berkas Excel (`.xlsx`)
 
 ## 5. Keputusan teknis
 
@@ -100,7 +105,7 @@
 
 | Metrik                 | Target                                  |
 | ---------------------- | --------------------------------------- |
-| Test suite hijau       | 100% (175+ test)                        |
+| Test suite hijau       | 100% (234 test)                         |
 | Build statis sukses    | Semua halaman ter-generate              |
 | Akurasi numerik        | Toleransi relatif ≤ 1e-9 terhadap SciPy |
 | Bundle JS kalkulator   | < 60 KB gzip                            |

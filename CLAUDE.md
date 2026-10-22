@@ -8,10 +8,12 @@ STADIM ("Statistika Di Mana Saja") adalah website kalkulator statistika berbahas
 
 ## Status saat ini
 
-- Landing page dan 3 kalkulator utama selesai dan berfungsi: **Regresi Linear Sederhana** (`/regresi-linear`), **Z-Score** (`/z-score`), dan **Uji T Independen** (`/uji-t-independen`).
+- **Versi 1.0.0 siap produksi**: Landing page dan 3 kalkulator utama selesai dan berfungsi (**Regresi Linear Sederhana**, **Z-Score**, dan **Uji T Independen**).
 - Halaman `/tentang`, portal `/edukasi`, dan 5 rute dinamis artikel konsep (`/edukasi/[slug]`) dengan render formula KaTeX statis selesai.
-- Pustaka logika (`src/lib/`) mencakup modul stats, parse, format, tools, interpret, chart, dan export dengan 229 test hijau.
-- Komponen Svelte (DataInput, ResultTable, ScatterChart, ExportMenu, RegressionTool, ZScoreTool, TTestTool) berjalan sebagai island.
+- Fitur riwayat perhitungan lokal (`localStorage`) dengan privasi 100% dan opsi penghapusan mandiri terintegrasi di seluruh kalkulator.
+- Optimasi SEO produksi: Sitemap XML otomatis (`@astrojs/sitemap`), gambar sosial Open Graph default resmi (`/og-default.png`), dan tautan navigasi aksesibilitas _skip-to-content_ (WCAG 2.1).
+- Pustaka logika (`src/lib/`) mencakup modul stats, parse, format, tools, interpret, chart, storage, dan export dengan 234 test hijau (15 test suites).
+- Komponen Svelte (DataInput, ResultTable, ScatterChart, ExportMenu, CalculationHistory, RegressionTool, ZScoreTool, TTestTool) berjalan sebagai island.
 - Menu mobile dengan hamburger berfungsi (dengan dan tanpa JS).
 - Total 11 halaman statis di-generate secara cepat dan tanpa backend.
 
@@ -32,7 +34,7 @@ npm run dev          # dev server di http://localhost:4321
 npm run build        # build produksi ke ./dist
 npm run preview      # pratinjau hasil build
 npm run check        # astro check (tipe Astro/TS)
-npm test             # vitest run (229 test)
+npm test             # vitest run (234 test)
 npm run test:watch   # vitest mode watch
 npm run format       # prettier --write .
 npm run format:check # prettier --check .

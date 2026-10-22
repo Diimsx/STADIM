@@ -4,11 +4,13 @@
   import ResultTable from './ResultTable.svelte';
   import ScatterChart from './ScatterChart.svelte';
   import ExportMenu from './ExportMenu.svelte';
+  import CalculationHistory from './CalculationHistory.svelte';
   import { buildScatterSvg } from '../../lib/chart';
   import { formatNumber, formatP, type NumberLocale } from '../../lib/format/number';
   import { interpretRegression, interpretationToText } from '../../lib/interpret';
   import { parseNumberToken } from '../../lib/parse';
   import { meanResponseInterval, predictionInterval } from '../../lib/stats';
+  import { saveHistoryItem } from '../../lib/storage/history';
   import {
     REGRESSION_SAMPLE,
     analyzeRegression,
@@ -27,6 +29,7 @@
   let calculatedKey = $state('');
   let announcement = $state('');
   let predictInput = $state('');
+  let historyComp = $state<{ notifyNewCalculation: () => void } | undefined>();
 
   let resultsEl = $state<HTMLElement | undefined>();
   let headingEl = $state<HTMLHeadingElement | undefined>();
@@ -81,6 +84,13 @@
     predictInput = '';
     if (result.ok) {
       announcement = `Hasil dihitung untuk ${result.model.n} pasangan data. r = ${fmt(result.model.r)}, R kuadrat = ${fmt(result.model.r2)}.`;
+      saveHistoryItem({
+        tool: 'regression',
+        toolName: 'Regresi Linear',
+        summary: `n = ${result.model.n}, r = ${fmt(result.model.r)}, R² = ${fmt(result.model.r2)}`,
+        url: '/regresi-linear',
+      });
+      historyComp?.notifyNewCalculation();
     } else {
       announcement = result.messages[0] ?? 'Data belum dapat dihitung.';
     }
@@ -142,6 +152,8 @@
       <button type="button" class="chip-btn" onclick={loadSample}>Pakai data contoh</button>
       <button type="button" class="chip-btn" onclick={reset}>Reset</button>
     </div>
+
+    <CalculationHistory filterTool="regression" bind:this={historyComp} />
   </section>
 
   <section class="results" bind:this={resultsEl} aria-labelledby="results-heading">
