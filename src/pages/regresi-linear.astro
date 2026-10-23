@@ -1,0 +1,168 @@
+---
+import ToolPageLayout from '../layouts/ToolPageLayout.astro';
+import RegressionTool from '../components/tools/RegressionTool.svelte';
+
+const faq = [
+  {
+    q: 'Berapa jumlah data minimal untuk regresi linear sederhana?',
+    a: 'Secara teknis minimal 3 pasang data agar derajat kebebasan residual (n − 2) tidak nol. Namun hasil dari sampel sekecil itu sangat tidak stabil; semakin banyak data, semakin dapat dipercaya.',
+  },
+  {
+    q: 'Apakah R² yang tinggi berarti model saya benar?',
+    a: 'Tidak otomatis. R² hanya menyatakan seberapa besar variasi Y yang dijelaskan garis lurus. Hubungan yang melengkung, pencilan, atau pelanggaran asumsi tetap bisa menghasilkan R² tinggi atau rendah yang menyesatkan. Periksa juga scatter plot dan residual.',
+  },
+  {
+    q: 'Apakah data saya dikirim ke server?',
+    a: 'Tidak. Seluruh perhitungan berjalan di peramban Anda; data tidak dikirim ke mana pun.',
+  },
+  {
+    q: 'Bagaimana jika angka saya memakai koma sebagai desimal?',
+    a: 'Koma dan titik sama-sama dikenali sebagai pemisah desimal. Pratinjau di bawah kolom input menunjukkan bagaimana tiap angka terbaca sebelum Anda menghitung.',
+  },
+];
+---
+
+<ToolPageLayout
+  title="Kalkulator Regresi Linear Sederhana Online | Stadim"
+  heading="Kalkulator Regresi Linear Sederhana"
+  crumb="Regresi Linear Sederhana"
+  description="Hitung persamaan regresi, korelasi (r), R², uji signifikansi, tabel ANOVA, dan grafik scatter plot dari dua variabel. Gratis, di peramban, data tidak dikirim ke server."
+  applicationName="Stadim - Kalkulator Regresi Linear Sederhana"
+  faq={faq}
+>
+  <RegressionTool client:load />
+
+  <Fragment slot="content">
+    <article class="prose">
+      <h2>Apa itu regresi linear sederhana?</h2>
+      <p>
+        Regresi linear sederhana memodelkan hubungan antara satu variabel bebas (X) dan satu
+        variabel terikat (Y) dengan sebuah garis lurus <code>ŷ = b₀ + b₁·x</code>. Garis dipilih
+        dengan metode kuadrat terkecil, yaitu garis yang membuat jumlah kuadrat selisih antara data
+        dan garis (residual) sekecil mungkin.
+      </p>
+
+      <h2>Rumus yang dipakai</h2>
+      <div class="formula">
+        <code>Sxx = Σ(x − x̄)² Syy = Σ(y − ȳ)² Sxy = Σ(x − x̄)(y − ȳ)</code>
+        <code>b₁ = Sxy / Sxx b₀ = ȳ − b₁·x̄</code>
+        <code>r = Sxy / √(Sxx·Syy) R² = 1 − SSE / SST</code>
+        <code>s = √(SSE / (n − 2)) SE(b₁) = s / √Sxx</code>
+        <code>t = b₁ / SE(b₁), dengan df = n − 2 F = t²</code>
+      </div>
+
+      <h2>Cara membaca hasil</h2>
+      <ul>
+        <li>
+          <strong>b₁ (kemiringan):</strong> perubahan rata-rata Y untuk setiap kenaikan 1 satuan X.
+        </li>
+        <li>
+          <strong>b₀ (intersep):</strong> perkiraan Y saat X = 0. Hanya bermakna jika X = 0 masuk akal
+          dan berada dalam rentang data.
+        </li>
+        <li><strong>r:</strong> arah dan kekuatan hubungan linear, dari −1 sampai 1.</li>
+        <li><strong>R²:</strong> proporsi variasi Y yang dijelaskan oleh X.</li>
+        <li>
+          <strong>Nilai-p:</strong> bila lebih kecil dari taraf signifikansi α (umumnya 0,05), kemiringan
+          dinilai berbeda nyata dari nol.
+        </li>
+        <li>
+          <strong>Interval kepercayaan:</strong> rentang yang masuk akal untuk parameter sebenarnya pada
+          tingkat kepercayaan yang dipilih.
+        </li>
+      </ul>
+
+      <h2>Asumsi yang perlu diperiksa</h2>
+      <ul>
+        <li>Hubungan X dan Y mendekati garis lurus (linearitas).</li>
+        <li>Pasangan data saling bebas (independensi).</li>
+        <li>Residual kira-kira berdistribusi normal.</li>
+        <li>Sebaran residual kira-kira sama di seluruh rentang X (homoskedastisitas).</li>
+        <li>Tidak ada pencilan yang mendominasi garis.</li>
+      </ul>
+      <p>
+        Stadim belum menguji asumsi ini secara otomatis. Gunakan grafik dan tabel residual sebagai
+        petunjuk awal. Hasil regresi menunjukkan keterkaitan statistik, bukan bukti sebab-akibat.
+      </p>
+
+      <h2>Akurasi perhitungan</h2>
+      <p>
+        Perhitungan dilakukan di peramban Anda dengan rumus di atas. Pustaka perhitungannya diuji
+        otomatis terhadap nilai referensi dari SciPy (koefisien, galat baku, statistik t, F,
+        nilai-p, dan interval kepercayaan) pada beberapa set data, termasuk data berskala besar.
+        Pembandingan dengan R belum dilakukan.
+      </p>
+
+      <h2 id="faq">Pertanyaan yang sering diajukan</h2>
+      {
+        faq.map((f) => (
+          <details class="faq">
+            <summary>{f.q}</summary>
+            <p>{f.a}</p>
+          </details>
+        ))
+      }
+    </article>
+  </Fragment>
+</ToolPageLayout>
+
+<style>
+  .prose h2 {
+    font-size: 1.4rem;
+    margin: 36px 0 12px;
+  }
+  .prose h2 {
+    scroll-margin-top: 88px;
+  }
+  .prose h2:first-child {
+    margin-top: 0;
+  }
+  .prose p,
+  .prose li {
+    color: var(--text-medium);
+  }
+  .prose p {
+    margin-bottom: 12px;
+  }
+  .prose ul {
+    margin: 0 0 12px 22px;
+  }
+  .prose li {
+    margin-bottom: 6px;
+  }
+  .prose code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    background: var(--bg-off-white);
+    border-radius: 4px;
+    padding: 1px 6px;
+    font-size: 0.92em;
+  }
+  .formula {
+    background: var(--bg-off-white);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-md);
+    padding: 14px 16px;
+    overflow-x: auto;
+  }
+  .formula code {
+    display: block;
+    white-space: nowrap;
+    background: none;
+    padding: 3px 0;
+  }
+  .faq {
+    border-bottom: 1px solid var(--border-color);
+    padding: 4px 0;
+  }
+  .faq summary {
+    cursor: pointer;
+    font-weight: 600;
+    color: var(--text-dark);
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+  }
+  .faq p {
+    margin: 0 0 12px;
+  }
+</style>

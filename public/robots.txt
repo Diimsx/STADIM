@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://stadim.org/sitemap-index.xml

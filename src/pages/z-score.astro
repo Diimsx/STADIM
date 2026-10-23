@@ -1,0 +1,176 @@
+---
+import ToolPageLayout from '../layouts/ToolPageLayout.astro';
+import ZScoreTool from '../components/tools/ZScoreTool.svelte';
+
+const faq = [
+  {
+    q: 'Apa itu Z-Score (skor baku)?',
+    a: 'Z-score adalah ukuran statistik yang menunjukkan seberapa banyak simpangan baku (standar deviasi) suatu nilai mentah berada di atas atau di bawah nilai rata-rata populasinya. Z-score bernilai 0 berarti nilai tepat sama dengan rata-rata, bernilai positif berada di atas rata-rata, dan negatif berada di bawah rata-rata.',
+  },
+  {
+    q: 'Bagaimana cara membaca nilai persentil dari skor Z?',
+    a: 'Persentil menunjukkan persentase data dalam populasi yang memiliki nilai lebih kecil atau sama dengan nilai Anda. Misalnya, Z = 1,00 berada pada persentil ke-84,13%, yang berarti nilai tersebut lebih tinggi dari sekitar 84% populasi pada kurva normal.',
+  },
+  {
+    q: 'Kapan suatu nilai Z dianggap sebagai pencilan (outlier)?',
+    a: 'Secara umum dalam statistika, nilai Z dengan nilai mutlak |Z| > 3 (kurang dari -3 atau lebih dari +3) dianggap sebagai nilai ekstrim atau pencilan (outlier), karena hanya mencakup kurang dari 0,27% dari seluruh populasi normal.',
+  },
+  {
+    q: 'Apakah kalkulator ini bisa mencari nilai X dari persentil yang diinginkan?',
+    a: 'Bisa. Gunakan tab "Invers" pada kalkulator di atas, masukkan probabilitas atau persentil yang diinginkan, dan kalkulator akan menghitung nilai Z kritis serta nilai mentah X yang memotong area tersebut.',
+  },
+  {
+    q: 'Apakah data yang saya masukkan aman?',
+    a: 'Sangat aman. Sama seperti seluruh alat di Stadim, perhitungan Z-score berjalan 100% di browser Anda. Tidak ada data yang dikirim ke server.',
+  },
+];
+---
+
+<ToolPageLayout
+  title="Kalkulator Z-Score dan Distribusi Normal Online | Stadim"
+  heading="Kalkulator Z-Score & Distribusi Normal"
+  crumb="Kalkulator Z-Score"
+  description="Hitung skor baku Z, probabilitas ekor kurva lonceng normal, persentil, rentang probabilitas antara dua nilai, dan nilai kritis invers. Cepat, gratis, dan interaktif."
+  applicationName="Stadim - Kalkulator Z-Score"
+  faq={faq}
+>
+  <ZScoreTool client:load />
+
+  <Fragment slot="content">
+    <article class="prose">
+      <h2>Apa itu Z-Score?</h2>
+      <p>
+        <strong>Skor Z (Z-Score)</strong>, atau skor baku (<em>standard score</em>), mengubah nilai
+        mentah dari suatu distribusi pengukuran ke dalam skala standar yang berpusat pada rata-rata
+        0 dan simpangan baku 1. Standarisasi ini memungkinkan Anda membandingkan skor dari dua tes
+        atau variabel yang memiliki skala berbeda secara adil (misalnya membandingkan skor ujian
+        Matematika skala 100 dengan skor Bahasa Inggris skala 500).
+      </p>
+
+      <h2>Rumus yang dipakai</h2>
+      <div class="formula">
+        <code>Z = (X − μ) / σ (Mencari skor baku dari nilai mentah)</code>
+        <code>X = μ + Z·σ (Mencari nilai mentah dari skor baku)</code>
+        <code>P(Z ≤ z) = Φ(z) = ∫ (1 / √(2π))·e^(-t²/2) dt [dari −∞ sampai z]</code>
+        <code>P(z₁ ≤ Z ≤ z₂) = Φ(z₂) − Φ(z₁)</code>
+      </div>
+
+      <h2>Aturan Empiris Distribusi Normal (68 - 95 - 99,7)</h2>
+      <p>Pada populasi yang berdistribusi normal simetris (kurva lonceng Gauss):</p>
+      <ul>
+        <li>
+          <strong>Sekitar 68,27%</strong> data berada di dalam 1 standar deviasi dari rata-rata (antara
+          Z = −1 dan Z = +1).
+        </li>
+        <li>
+          <strong>Sekitar 95,45%</strong> data berada di dalam 2 standar deviasi dari rata-rata (antara
+          Z = −2 dan Z = +2).
+        </li>
+        <li>
+          <strong>Sekitar 99,73%</strong> data berada di dalam 3 standar deviasi dari rata-rata (antara
+          Z = −3 dan Z = +3).
+        </li>
+        <li>
+          Hanya <strong>0,27%</strong> data yang berada di luar rentang ±3 standar deviasi (dianggap sebagai
+          pencilan ekstrim).
+        </li>
+      </ul>
+
+      <h2>Cara Menggunakan Hasil</h2>
+      <ul>
+        <li>
+          <strong>Peringkat Persentil:</strong> Berguna untuk seleksi atau penilaian komparatif (misal:
+          persentil 90 berarti masuk 10% teratas).
+        </li>
+        <li>
+          <strong>Nilai Kritis Pengujian Hipotesis:</strong> Untuk uji signifikansi dua sisi dengan taraf
+          α = 0,05, nilai Z kritis adalah ±1,96. Jika nilai Z hitung berada di luar ±1,96, hipotesis nol
+          (H₀) umumnya ditolak.
+        </li>
+        <li>
+          <strong>Deteksi Outlier:</strong> Membantu mendeteksi pencilan data sebelum melakukan analisis
+          lanjutan seperti korelasi atau regresi linear.
+        </li>
+      </ul>
+
+      <h2>Akurasi Perhitungan</h2>
+      <p>
+        Perhitungan probabilitas kumulatif dan fungsi inversi persentil (PPF) menggunakan algoritma
+        rasional Peter J. Acklam dan ekspansi pecahan berlanjut dengan toleransi numerik tinggi
+        (terverifikasi terhadap fungsi <code>scipy.stats.norm</code>). Seluruh komputasi berjalan
+        langsung di peramban pengguna tanpa dependensi backend.
+      </p>
+
+      <h2 id="faq">Pertanyaan yang sering diajukan</h2>
+      {
+        faq.map((f) => (
+          <details class="faq">
+            <summary>{f.q}</summary>
+            <p>{f.a}</p>
+          </details>
+        ))
+      }
+    </article>
+  </Fragment>
+</ToolPageLayout>
+
+<style>
+  .prose h2 {
+    font-size: 1.4rem;
+    margin: 36px 0 12px;
+  }
+  .prose h2 {
+    scroll-margin-top: 88px;
+  }
+  .prose h2:first-child {
+    margin-top: 0;
+  }
+  .prose p,
+  .prose li {
+    color: var(--text-medium);
+  }
+  .prose p {
+    margin-bottom: 12px;
+  }
+  .prose ul {
+    margin: 0 0 12px 22px;
+  }
+  .prose li {
+    margin-bottom: 6px;
+  }
+  .prose code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    background: var(--bg-off-white);
+    border-radius: 4px;
+    padding: 1px 6px;
+    font-size: 0.92em;
+  }
+  .formula {
+    background: var(--bg-off-white);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-md);
+    padding: 14px 16px;
+    overflow-x: auto;
+  }
+  .formula code {
+    display: block;
+    white-space: nowrap;
+    background: none;
+    padding: 3px 0;
+  }
+  .faq {
+    border-bottom: 1px solid var(--border-color);
+    padding: 4px 0;
+  }
+  .faq summary {
+    cursor: pointer;
+    font-weight: 600;
+    color: var(--text-dark);
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+  }
+  .faq p {
+    margin: 0 0 12px;
+  }
+</style>
