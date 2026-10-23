@@ -91,7 +91,7 @@ public/                  favicon.svg, logo.svg, robots.txt
 ### Git
 
 - Satu commit per fitur/perbaikan logis. Pesan commit dalam bahasa Indonesia atau Inggris, diawali konvensi (`feat:`, `fix:`, `test:`, `refactor:`, `docs:`, `chore:`).
-- Branch `master` adalah branch utama. Push langsung ke `master` untuk perubahan kecil; gunakan branch + PR untuk fitur besar.
+- Branch `main` adalah branch utama. Push langsung ke `main` untuk perubahan kecil; gunakan branch + PR untuk fitur besar.
 
 ### Aksesibilitas
 
